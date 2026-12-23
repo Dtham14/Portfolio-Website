@@ -12,6 +12,7 @@ export default function ServiceDetail() {
     const [formData, setFormData] = useState({ name: "", email: "", message: "" });
     const [loading, setLoading] = useState(false);
     const [submitted, setSubmitted] = useState(false);
+    const [error, setError] = useState("");
 
     const service = services.find((s) => s.slug === slug);
 
@@ -22,6 +23,7 @@ export default function ServiceDetail() {
     const handleSubmit = (e) => {
         e.preventDefault();
         setLoading(true);
+        setError("");
 
         const templateParams = {
             name: formData.name,
@@ -35,9 +37,10 @@ export default function ServiceDetail() {
                 setSubmitted(true);
                 setFormData({ name: "", email: "", message: "" });
             })
-            .catch((error) => {
-                console.error("Email error:", error);
-                alert("Something went wrong. Please try again later.");
+            .catch((err) => {
+                console.error("Email error:", err);
+                const detail = process.env.NODE_ENV === "development" ? ` (${err?.status ?? ""} ${err?.text ?? err})` : "";
+                setError("Sorry, the request didn't go through. Please email me directly at decodewithdaniel@gmail.com." + detail);
             })
             .finally(() => setLoading(false));
     };
@@ -50,8 +53,8 @@ export default function ServiceDetail() {
                     <p className="text-[#6b5d4c] mb-8">
                         Sorry, we couldn&apos;t find the service you&apos;re looking for.
                     </p>
-                    <Link href="/services" className="btn-primary">
-                        View All Services
+                    <Link href="/services/piano-lessons" className="btn-primary">
+                        Go to Piano Lessons
                     </Link>
                 </div>
             </Layout>
@@ -68,11 +71,11 @@ export default function ServiceDetail() {
 
                 <div className="relative max-w-4xl mx-auto px-6">
                     <Link
-                        href="/services"
+                        href="/"
                         className="inline-flex items-center gap-2 text-sm text-[#9c8b73] hover:text-amber-500 transition-colors mb-8"
                     >
                         <FaArrowLeft className="text-xs" />
-                        Back to Services
+                        Back to Home
                     </Link>
 
                     <div className="flex flex-col md:flex-row md:items-center gap-6 mb-8">
@@ -211,6 +214,9 @@ export default function ServiceDetail() {
                                                 onChange={handleChange}
                                             ></textarea>
                                         </div>
+                                        {error && (
+                                            <p className="text-sm text-red-600" role="alert">{error}</p>
+                                        )}
                                         <button type="submit" className="btn-primary w-full" disabled={loading}>
                                             {loading ? "Sending..." : "Send Request"}
                                         </button>
@@ -228,34 +234,6 @@ export default function ServiceDetail() {
                 </div>
             </section>
 
-            {/* Other Services */}
-            <section className="pb-24">
-                <div className="max-w-4xl mx-auto px-6">
-                    <h2 className="text-2xl font-bold mb-6">Other Services</h2>
-                    <div className="grid sm:grid-cols-2 gap-4">
-                        {services
-                            .filter((s) => s.slug !== slug)
-                            .slice(0, 2)
-                            .map((s, i) => (
-                                <Link
-                                    key={i}
-                                    href={`/services/${s.slug}`}
-                                    className="glass-card glass-card-hover p-6 flex items-center gap-4 group"
-                                >
-                                    <div className="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center group-hover:bg-amber-500/20 transition-colors">
-                                        <s.icon className="text-xl text-amber-500" />
-                                    </div>
-                                    <div>
-                                        <h3 className="font-medium group-hover:text-amber-500 transition-colors">
-                                            {s.title}
-                                        </h3>
-                                        <p className="text-sm text-[#9c8b73]">{s.rate}</p>
-                                    </div>
-                                </Link>
-                            ))}
-                    </div>
-                </div>
-            </section>
         </Layout>
     );
 }

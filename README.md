@@ -1,13 +1,13 @@
 # Daniel Tham Portfolio
 
-Personal site for Daniel Tham: educator, curriculum designer, and developer in Coquitlam, BC. I teach kids piano and code, design STEM curricula for schools, and build learning tools like [QuizNotes](https://www.quiznotes.ca/).
+Personal site for Daniel Tham: Education Assistant, piano teacher, and developer based in the Lower Mainland, BC. I teach piano using the RCM and Faber Piano Adventures curricula, and I built [QuizNotes](https://www.quiznotes.ca/), auto-graded RCM theory homework for piano studios.
 
 ## Features
 
 - **Modern Dark Theme** - Refined dark design with amber accents
 - **Responsive Design** - Fully mobile-friendly
 - **Projects** - QuizNotes case study plus other software work
-- **Lessons** - Piano lessons (current) and coding, 3D modeling, and AI education on request
+- **Piano Lessons** - RCM and Faber Piano Adventures, in person in Coquitlam
 - **Blog** - Articles on AI, education, and technology
 - **Contact Form** - EmailJS integration for direct messaging
 
@@ -45,7 +45,7 @@ npm run dev
 │   ├── projects.js   # Projects showcase
 │   ├── contact.js    # Contact form
 │   ├── blog/         # Blog pages
-│   └── services/     # Services pages
+│   └── services/     # Piano lessons page
 ├── public/           # Static assets
 └── styles/           # Global styles
 ```

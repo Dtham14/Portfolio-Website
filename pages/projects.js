@@ -13,23 +13,26 @@ import {
 
 const featured = {
     title: "QuizNotes",
-    tagline: "Music theory that students actually want to practice",
+    tagline: "RCM Levels 5–8 theory homework that marks itself",
     image: "/quiznotes logo.jpg",
     tags: ["Next.js", "React", "Supabase"],
     demoLink: "https://www.quiznotes.ca/",
     repoLink: "https://github.com/Dtham14/QuizNotes",
     problem:
-        "Music theory is the part of piano lessons students put off. Worksheets are dry, feedback is slow, and most practice apps aren't built for a teacher running a class.",
+        "There is never enough lesson time for theory. Worksheets go home, come back half finished, and marking them eats the minutes that should go to playing. Teachers rarely know where a student is stuck until exam results come back.",
     built:
-        "A web platform that turns theory drills into short, gamified quizzes. Students earn XP, level up, keep daily streaks, and climb a global leaderboard. Teachers create classes, write custom quizzes with real notation, and track each student's progress.",
+        "A web app for private piano studios. Teachers assign auto-graded quizzes aligned with the RCM Theory Syllabus (2016 Edition), Levels 5 to 8. Every attempt gets fresh questions and is marked instantly, the whole roster shows per-category progress on one screen, and a one-page report goes home each month under the studio's name.",
     features: [
-        "Staff and note identification drills",
-        "Ear training exercises",
-        "XP, levels, achievements, and daily streaks",
-        "Global and class leaderboards",
-        "Educator dashboard with custom quizzes and progress tracking",
+        "Six RCM knowledge categories: notation, rhythm, scales, intervals, chords, terms",
+        "Fresh questions on every attempt, marked before the tab closes",
+        "Class codes and one due date for the whole studio",
+        "Roster view that flags who needs help, and in which category",
+        "Timed 45-minute mock exam scored against the RCM pass mark",
+        "Monthly parent reports sent in the studio's name",
     ],
-    audience: "Piano students, music classrooms, and teachers who want practice to happen between lessons.",
+    audience:
+        "Private piano teachers with RCM students. Students practise free, forever. Studios pay one flat plan after a 14-day trial, no card needed.",
+    note: "QuizNotes is an independent study tool and is not affiliated with or endorsed by The Royal Conservatory of Music.",
 };
 
 const projects = [
@@ -42,15 +45,6 @@ const projects = [
         tags: ["Python", "Scikit-learn", "Flask"],
         demoLink: "https://epic-seven-real-time-arena-draft.onrender.com/",
         repoLink: "https://github.com/Dtham14/AI-Tool-for-Mobile-Game-Epic-Seven-",
-    },
-    {
-        title: "This Website",
-        description: "The site you're reading right now",
-        fullDescription:
-            "Built with Next.js and Tailwind CSS. Warm light theme with amber accents, responsive layout, and a contact form wired up through EmailJS. Content lives in plain data files so it's quick to update.",
-        image: "",
-        tags: ["Next.js", "React", "Tailwind CSS"],
-        repoLink: "https://github.com/Dtham14/Portfolio-Website",
     },
 ];
 
@@ -76,7 +70,7 @@ export default function Projects() {
                             Things I&apos;ve <span className="text-gradient">built</span>
                         </h1>
                         <p className="text-lg text-[#6b5d4c] leading-relaxed">
-                            Teaching shows me where students get stuck. Building lets me do something about it. Here&apos;s the software side of that.
+                            Teaching shows me where students get stuck. Building lets me do something about it. Here&apos;s the software side of that, starting with the one I use in my own studio.
                         </p>
                     </div>
                 </div>
@@ -159,6 +153,7 @@ export default function Projects() {
                                         </li>
                                     ))}
                                 </ul>
+                                <p className="mt-6 text-xs text-[#9c8b73]">{featured.note}</p>
                             </div>
                         </div>
                     </div>
@@ -170,7 +165,7 @@ export default function Projects() {
                 <div className="max-w-6xl mx-auto px-6">
                     <div className="mb-8">
                         <span className="badge mb-4">More Work</span>
-                        <h2 className="text-2xl font-bold">Other projects</h2>
+                        <h2 className="text-2xl font-bold">Earlier work</h2>
                     </div>
                     <div className="grid gap-8 md:grid-cols-2">
                         {projects.map((project, index) => (
@@ -278,10 +273,10 @@ export default function Projects() {
                         <div className="absolute inset-0 bg-gradient-to-r from-amber-500/5 to-orange-600/5" />
                         <div className="relative">
                             <h2 className="text-2xl md:text-3xl font-bold mb-3">
-                                Want QuizNotes in your classroom?
+                                Want QuizNotes in your studio?
                             </h2>
                             <p className="text-[#6b5d4c] mb-6 max-w-md mx-auto">
-                                I&apos;m happy to set up a class, walk through the educator tools, or just talk shop about any of these projects.
+                                I&apos;m happy to walk you through the teacher tools, help you set up your first class, or talk shop about how it&apos;s built.
                             </p>
                             <Link href="/contact" className="btn-primary group">
                                 Get In Touch

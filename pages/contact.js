@@ -12,6 +12,7 @@ export default function Contact() {
 
     const [submitted, setSubmitted] = useState(false);
     const [loading, setLoading] = useState(false);
+    const [error, setError] = useState("");
 
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -20,6 +21,7 @@ export default function Contact() {
     const handleSubmit = (e) => {
         e.preventDefault();
         setLoading(true);
+        setError("");
 
         emailjs
             .send(
@@ -34,9 +36,10 @@ export default function Contact() {
                     setSubmitted(true);
                     setFormData({ name: "", email: "", message: "" });
                 },
-                (error) => {
-                    console.error("Email error:", error.text);
-                    alert("Something went wrong. Please try again later.");
+                (err) => {
+                    console.error("Email error:", err?.text || err);
+                    const detail = process.env.NODE_ENV === "development" ? ` (${err?.status ?? ""} ${err?.text ?? err})` : "";
+                    setError("Sorry, the message didn't go through. Please email me directly at decodewithdaniel@gmail.com." + detail);
                 }
             )
             .finally(() => setLoading(false));
@@ -56,7 +59,7 @@ export default function Contact() {
                         Let&apos;s <span className="text-gradient">Connect</span>
                     </h1>
                     <p className="text-lg text-[#6b5d4c] leading-relaxed max-w-2xl mx-auto">
-Piano lessons for your child, a coding or STEM program for your school, or a question about QuizNotes. Send me a note and I&apos;ll get back to you within a day or so.
+                        Piano lessons for your child, QuizNotes for your studio, or just a question. Send me a note and I&apos;ll get back to you within a day or so.
                     </p>
                 </div>
             </section>
@@ -70,7 +73,7 @@ Piano lessons for your child, a coding or STEM program for your school, or a que
                             <div>
                                 <h2 className="text-2xl font-bold mb-6">Get in Touch</h2>
                                 <p className="text-[#6b5d4c] leading-relaxed">
-                                    I&apos;m based in Coquitlam and teach in person around the Tri-Cities. For schools and learning centres, I&apos;m happy to talk about curriculum, workshops, or ongoing programs anywhere in Metro Vancouver.
+                                    I&apos;m based in the Lower Mainland and teach piano in person at Simusique Studio in Coquitlam. If you run a piano studio and want to try QuizNotes with your students, I&apos;m happy to help you get set up.
                                 </p>
                             </div>
 
@@ -97,7 +100,7 @@ Piano lessons for your child, a coding or STEM program for your school, or a que
                                     <div>
                                         <h3 className="font-medium mb-1">Location</h3>
                                         <p className="text-[#6b5d4c]">
-                                            Coquitlam, BC (Tri-Cities & Metro Vancouver)
+                                            Lower Mainland, BC
                                         </p>
                                     </div>
                                 </div>
@@ -192,13 +195,16 @@ Piano lessons for your child, a coding or STEM program for your school, or a que
                                                 id="message"
                                                 name="message"
                                                 rows="6"
-                                                placeholder="Tell me about your project or how I can help..."
+                                                placeholder="Tell me about your child, their experience so far, and what you're hoping for..."
                                                 value={formData.message}
                                                 onChange={handleChange}
                                                 required
                                             ></textarea>
                                         </div>
 
+                                        {error && (
+                                            <p className="text-sm text-red-600" role="alert">{error}</p>
+                                        )}
                                         <button
                                             type="submit"
                                             className="btn-primary w-full sm:w-auto"
@@ -243,8 +249,8 @@ Piano lessons for your child, a coding or STEM program for your school, or a que
                                 <p className="text-[#6b5d4c]">First piano lesson consultation</p>
                             </div>
                             <div>
-                                <h3 className="text-3xl font-bold text-gradient mb-2">K–8</h3>
-                                <p className="text-[#6b5d4c]">School programs & workshops</p>
+                                <h3 className="text-3xl font-bold text-gradient mb-2">In person</h3>
+                                <p className="text-[#6b5d4c]">Lessons at Simusique Studio, Coquitlam</p>
                             </div>
                         </div>
                     </div>

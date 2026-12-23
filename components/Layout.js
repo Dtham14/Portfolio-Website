@@ -37,7 +37,7 @@ export default function Layout({ children, title = "Daniel Tham Portfolio" }) {
         <div className="min-h-screen flex flex-col">
             <Head>
                 <title>{title}</title>
-                <meta name="description" content="Daniel Tham teaches kids piano and code in Coquitlam, BC, designs STEM curricula for schools, and builds learning tools like QuizNotes." />
+                <meta name="description" content="Daniel Tham is an Education Assistant and piano teacher in the Lower Mainland, BC, and the creator of QuizNotes, auto-graded RCM theory homework for piano studios." />
                 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
                 <link rel="icon" href="/favicon.ico" />
             </Head>
@@ -151,7 +151,7 @@ export default function Layout({ children, title = "Daniel Tham Portfolio" }) {
                                 </span>
                             </Link>
                             <p className="text-[#9c8b73] text-sm leading-relaxed max-w-sm mb-6">
-                                Educator and developer in Coquitlam, BC. I teach piano, support students in the classroom, design STEM curricula for schools, and build learning tools like QuizNotes.
+                                Educator and developer based in the Lower Mainland, BC. I teach piano, support students in the classroom, and build learning tools like QuizNotes.
                             </p>
                             <div className="flex gap-3">
                                 <a
@@ -215,8 +215,8 @@ export default function Layout({ children, title = "Daniel Tham Portfolio" }) {
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link href="/services" className="text-sm text-[#9c8b73] hover:text-amber-500 transition-colors">
-                                        Coding, 3D & AI Lessons
+                                    <Link href="/experience" className="text-sm text-[#9c8b73] hover:text-amber-500 transition-colors">
+                                        Experience
                                     </Link>
                                 </li>
                                 <li>

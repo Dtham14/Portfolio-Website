@@ -36,11 +36,11 @@ export const experience = [
     },
     {
         role: "ADST / Coding / Robotics / 3D Modeling Instructor",
-        org: "CISVA Elementary School",
+        org: "Lower Mainland Elementary Schools",
         period: "Sept 2024 – June 2026",
         current: false,
         bullets: [
-            "Taught ADST, coding, robotics, and 3D modeling curriculum",
+            "Taught ADST, coding, robotics, and 3D modeling at elementary schools across the Lower Mainland",
             "Introduced AI education concepts within the ADST curriculum",
             "Delivered hands-on, project-based lessons built around how young students learn best",
         ],

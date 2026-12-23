@@ -53,7 +53,7 @@ export default function Home() {
 
                         {/* Subtitle */}
                         <p className="animate-fade-up stagger-3 text-xl md:text-2xl text-[#6b5d4c] leading-relaxed mb-8 max-w-2xl">
-                            Education Assistant and piano teacher in Coquitlam, BC. Former STEM curriculum manager for 25+ partner schools. Creator of QuizNotes, a gamified music theory platform.
+                            Education Assistant and piano teacher based in the Lower Mainland, BC. Former ADST instructor and curriculum manager. Creator of QuizNotes, auto-graded RCM theory homework for piano studios.
                         </p>
 
                         {/* CTA Buttons */}
@@ -75,16 +75,16 @@ export default function Home() {
                         {/* Stats */}
                         <div className="animate-fade-up stagger-5 mt-16 flex flex-wrap gap-8 md:gap-12">
                             <div>
-                                <div className="text-3xl md:text-4xl font-bold text-gradient">25+</div>
-                                <div className="text-sm text-[#9c8b73] mt-1">Schools Using My Curricula</div>
-                            </div>
-                            <div>
                                 <div className="text-3xl md:text-4xl font-bold text-gradient">4–12</div>
                                 <div className="text-sm text-[#9c8b73] mt-1">Ages I Teach</div>
                             </div>
                             <div>
                                 <div className="text-3xl md:text-4xl font-bold text-gradient">3+</div>
                                 <div className="text-sm text-[#9c8b73] mt-1">Years Teaching</div>
+                            </div>
+                            <div>
+                                <div className="text-3xl md:text-4xl font-bold text-gradient">B.Sc.</div>
+                                <div className="text-sm text-[#9c8b73] mt-1">Computer Science, SFU</div>
                             </div>
                         </div>
                     </div>
@@ -117,24 +117,24 @@ export default function Home() {
                             <span className="text-xs font-medium text-amber-500 uppercase tracking-wider mb-2">Now booking</span>
                             <h3 className="text-xl font-semibold mb-3 group-hover:text-amber-500 transition-colors">Piano Lessons</h3>
                             <p className="text-[#6b5d4c] text-sm leading-relaxed flex-grow">
-                                1-on-1, in-person lessons for ages 4–12 at Simusique Studio in Coquitlam. Note reading, technique, ear training, and performance prep.
+                                1-on-1, in-person lessons for ages 4–12 at Simusique Studio in Coquitlam, following the RCM curriculum and Faber Piano Adventures books.
                             </p>
                             <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-amber-500">
                                 Book a lesson <FaArrowRight className="text-xs transition-transform group-hover:translate-x-1" />
                             </span>
                         </Link>
 
-                        <Link href="/services" className="glass-card glass-card-hover p-8 flex flex-col group">
+                        <Link href="/experience" className="glass-card glass-card-hover p-8 flex flex-col group">
                             <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-amber-500/20 to-orange-600/20 flex items-center justify-center mb-6">
                                 <FaChalkboardTeacher className="text-2xl text-amber-500" />
                             </div>
-                            <span className="text-xs font-medium text-amber-500 uppercase tracking-wider mb-2">Schools & learners</span>
-                            <h3 className="text-xl font-semibold mb-3 group-hover:text-amber-500 transition-colors">STEM Teaching & Curriculum</h3>
+                            <span className="text-xs font-medium text-amber-500 uppercase tracking-wider mb-2">In the classroom</span>
+                            <h3 className="text-xl font-semibold mb-3 group-hover:text-amber-500 transition-colors">Classroom & Curriculum</h3>
                             <p className="text-[#6b5d4c] text-sm leading-relaxed flex-grow">
-                                Coding, robotics, 3D modeling, and AI literacy for K–8. I&apos;ve written Python, Scratch, and Micro:bit curricula used across 25+ partner schools.
+                                Education Assistant supporting students with IEPs. Former ADST instructor and curriculum manager for coding, robotics, and 3D modeling in Lower Mainland elementary schools.
                             </p>
                             <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-amber-500">
-                                See lessons <FaArrowRight className="text-xs transition-transform group-hover:translate-x-1" />
+                                See experience <FaArrowRight className="text-xs transition-transform group-hover:translate-x-1" />
                             </span>
                         </Link>
 
@@ -145,7 +145,7 @@ export default function Home() {
                             <span className="text-xs font-medium text-amber-500 uppercase tracking-wider mb-2">Building</span>
                             <h3 className="text-xl font-semibold mb-3 group-hover:text-amber-500 transition-colors">Tools for Learning</h3>
                             <p className="text-[#6b5d4c] text-sm leading-relaxed flex-grow">
-                                I built QuizNotes, a gamified music theory platform with ear training, leaderboards, and classroom tools for teachers. CS degree from SFU.
+                                I built QuizNotes: auto-graded RCM Levels 5–8 theory homework for piano studios. Students practise free, and teachers see exactly where each one is stuck.
                             </p>
                             <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-amber-500">
                                 View projects <FaArrowRight className="text-xs transition-transform group-hover:translate-x-1" />
@@ -200,13 +200,13 @@ export default function Home() {
                             </h2>
                             <div className="space-y-4 text-[#6b5d4c] leading-relaxed">
                                 <p>
-                                    I&apos;m <span className="text-[#2b2319] font-medium">Daniel Tham</span>. I spend my days in a CISVA elementary classroom as an <span className="text-amber-500">Education Assistant</span>, supporting students with Individualized Education Plans, and my evenings teaching <span className="text-amber-500">piano</span> to kids ages 4 to 12 at Simusique Studio in Coquitlam.
+                                    I&apos;m <span className="text-[#2b2319] font-medium">Daniel Tham</span>. I spend my days in a CISVA elementary classroom as an <span className="text-amber-500">Education Assistant</span>, supporting students with Individualized Education Plans, and my evenings teaching <span className="text-amber-500">piano</span> to kids ages 4 to 12 at Simusique Studio in Coquitlam, using the RCM curriculum and Faber Piano Adventures books.
                                 </p>
                                 <p>
-                                    Before that, I spent two years as an ADST instructor at a CISVA elementary school, teaching coding, robotics, and 3D modeling, while also serving as <span className="text-amber-500">Curriculum Manager</span> at Cloverdale Robotics Learning, where I wrote the Python, Scratch, and Micro:bit programs now used across 25+ partner schools.
+                                    Before that, I spent two years as an ADST instructor in Lower Mainland elementary schools, teaching coding, robotics, and 3D modeling, while also serving as <span className="text-amber-500">Curriculum Manager</span> at Cloverdale Robotics Learning, where I wrote the Python, Scratch, and Micro:bit programs used by its partner schools.
                                 </p>
                                 <p>
-                                    I also build software. <span className="text-amber-500">QuizNotes</span> started as a way to make music theory stick for my own students and grew into a full platform with ear training, leaderboards, and classroom tools. Teaching shows me what students get stuck on. Building lets me do something about it.
+                                    I also build software. <span className="text-amber-500">QuizNotes</span> started because there is never enough lesson time for theory. It gives piano students auto-graded RCM Levels 5 to 8 theory homework that marks itself, and shows teachers exactly where each student is stuck before the next lesson. Teaching shows me the problem. Building lets me fix it.
                                 </p>
                             </div>
                             <div className="mt-8 flex flex-wrap gap-4">
@@ -333,7 +333,7 @@ export default function Home() {
                                 Let&apos;s work together
                             </h2>
                             <p className="text-[#6b5d4c] text-lg mb-8 max-w-xl mx-auto">
-                                Looking for piano lessons for your child, a coding or STEM program for your school, or want to talk about QuizNotes? I&apos;d love to hear from you.
+                                Looking for piano lessons for your child, or a piano teacher who wants to try QuizNotes with your studio? I&apos;d love to hear from you.
                             </p>
                             <div className="flex flex-wrap justify-center gap-4">
                                 <Link href="/contact" className="btn-primary group">
