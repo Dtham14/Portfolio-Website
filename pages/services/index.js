@@ -15,10 +15,10 @@ export default function Services() {
                 <div className="relative max-w-6xl mx-auto px-6 text-center">
                     <span className="badge mb-4">Services</span>
                     <h1 className="text-4xl md:text-5xl font-bold mb-4">
-                        Piano Lessons & <span className="text-gradient">Teaching</span>
+Lessons in <span className="text-gradient">Music</span>, <span className="text-gradient">Code</span> & More
                     </h1>
                     <p className="text-lg text-[#6b5d4c] leading-relaxed max-w-2xl mx-auto mb-4">
-                        Personalized 1-on-1 piano lessons, plus a look at past tutoring services I&apos;ve offered.
+In-person piano lessons in Coquitlam, plus coding, 3D modeling, and AI education available on request for students, families, and schools.
                     </p>
                     <p className="text-amber-500 font-medium">
                         First consultation is free!
@@ -76,20 +76,23 @@ export default function Services() {
                 </div>
             </section>
 
-            {/* Past Tutoring & Technical Services - Secondary */}
+            {/* Coding, 3D & AI - Available on Request */}
             <section className="pb-24">
                 <div className="max-w-6xl mx-auto px-6">
                     <div className="mb-8">
-                        <span className="badge mb-4">Past Work</span>
-                        <h2 className="text-2xl font-bold">Past Tutoring & Technical Services</h2>
+                        <span className="badge mb-4">Available on Request</span>
+                        <h2 className="text-2xl font-bold mb-2">Coding, 3D Modeling & AI Education</h2>
+                        <p className="text-[#6b5d4c] max-w-2xl">
+                            The same project-based lessons I taught in CISVA classrooms and built into curricula for 25+ schools, offered 1-on-1, in small groups, or as a school program.
+                        </p>
                     </div>
                     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                         {services
-                            .filter((service) => service.category === "past")
+                            .filter((service) => service.category === "available")
                             .map((service, index) => (
                                 <div
                                     key={index}
-                                    className="glass-card glass-card-hover p-6 flex flex-col group opacity-80"
+                                    className="glass-card glass-card-hover p-6 flex flex-col group"
                                 >
                                     {/* Icon */}
                                     <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500/20 to-orange-600/20 flex items-center justify-center mb-4 group-hover:from-amber-500/30 group-hover:to-orange-600/30 transition-all">
@@ -134,7 +137,7 @@ export default function Services() {
                                     Expert guidance, personalized approach
                                 </h2>
                                 <p className="text-[#6b5d4c] leading-relaxed mb-6">
-                                    Between my work as an Education Assistant and teaching piano, I bring a patient, structured approach that helps students of all ages build confidence and real skills.
+                                    I&apos;ve taught in classrooms, written curricula for schools, and built learning software. That mix means lessons are patient, structured, and always aimed at making something real.
                                 </p>
                                 <Link href="/contact" className="btn-primary">
                                     Book a Session

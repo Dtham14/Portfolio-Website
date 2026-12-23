@@ -56,7 +56,7 @@ export default function Contact() {
                         Let&apos;s <span className="text-gradient">Connect</span>
                     </h1>
                     <p className="text-lg text-[#6b5d4c] leading-relaxed max-w-2xl mx-auto">
-                        Interested in piano lessons or have a question about my work? I&apos;d love to hear from you. Fill out the form below and I&apos;ll get back to you soon.
+Piano lessons for your child, a coding or STEM program for your school, or a question about QuizNotes. Send me a note and I&apos;ll get back to you within a day or so.
                     </p>
                 </div>
             </section>
@@ -70,7 +70,7 @@ export default function Contact() {
                             <div>
                                 <h2 className="text-2xl font-bold mb-6">Get in Touch</h2>
                                 <p className="text-[#6b5d4c] leading-relaxed">
-                                    Whether you&apos;re looking for piano lessons, have a question about my experience, or just want to say hello, I&apos;m here to help.
+                                    I&apos;m based in Coquitlam and teach in person around the Tri-Cities. For schools and learning centres, I&apos;m happy to talk about curriculum, workshops, or ongoing programs anywhere in Metro Vancouver.
                                 </p>
                             </div>
 
@@ -97,7 +97,7 @@ export default function Contact() {
                                     <div>
                                         <h3 className="font-medium mb-1">Location</h3>
                                         <p className="text-[#6b5d4c]">
-                                            Vancouver, BC, Canada
+                                            Coquitlam, BC (Tri-Cities & Metro Vancouver)
                                         </p>
                                     </div>
                                 </div>
@@ -235,16 +235,16 @@ export default function Contact() {
 
                         <div className="relative grid md:grid-cols-3 gap-8 text-center">
                             <div>
-                                <h3 className="text-3xl font-bold text-gradient mb-2">24h</h3>
-                                <p className="text-[#6b5d4c]">Average Response Time</p>
-                            </div>
-                            <div>
-                                <h3 className="text-3xl font-bold text-gradient mb-2">100%</h3>
-                                <p className="text-[#6b5d4c]">Commitment to Quality</p>
+                                <h3 className="text-3xl font-bold text-gradient mb-2">~24h</h3>
+                                <p className="text-[#6b5d4c]">I usually reply within a day</p>
                             </div>
                             <div>
                                 <h3 className="text-3xl font-bold text-gradient mb-2">Free</h3>
-                                <p className="text-[#6b5d4c]">Initial Consultation</p>
+                                <p className="text-[#6b5d4c]">First piano lesson consultation</p>
+                            </div>
+                            <div>
+                                <h3 className="text-3xl font-bold text-gradient mb-2">K–8</h3>
+                                <p className="text-[#6b5d4c]">School programs & workshops</p>
                             </div>
                         </div>
                     </div>

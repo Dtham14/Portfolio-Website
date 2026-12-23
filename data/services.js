@@ -26,7 +26,7 @@ export const services = [
     {
         slug: "coding-lessons",
         title: "Coding Lessons",
-        category: "past",
+        category: "available",
         shortDescription:
             "Personalized, project-based coding instruction for students and beginners",
         curriculum: [
@@ -49,7 +49,7 @@ export const services = [
     {
         slug: "3d-modeling",
         title: "3D Modeling with TinkerCAD",
-        category: "past",
+        category: "available",
         shortDescription:
             "Hands-on 3D design for beginners",
         curriculum: [
@@ -71,7 +71,7 @@ export const services = [
     {
         slug: "ai-education",
         title: "AI Education",
-        category: "past",
+        category: "available",
         shortDescription:
             "Learn how AI works and how to use it effectively",
         curriculum: [

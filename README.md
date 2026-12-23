@@ -1,13 +1,13 @@
 # Daniel Tham Portfolio
 
-A modern, professional portfolio website showcasing my work as a Software Developer and STEM Educator.
+Personal site for Daniel Tham: educator, curriculum designer, and developer in Coquitlam, BC. I teach kids piano and code, design STEM curricula for schools, and build learning tools like [QuizNotes](https://www.quiznotes.ca/).
 
 ## Features
 
 - **Modern Dark Theme** - Refined dark design with amber accents
 - **Responsive Design** - Fully mobile-friendly
-- **Projects Showcase** - Display of my work including QuizNotes, AI tools, and more
-- **Services** - Teaching services for coding, AI, math, music, and 3D modeling
+- **Projects** - QuizNotes case study plus other software work
+- **Lessons** - Piano lessons (current) and coding, 3D modeling, and AI education on request
 - **Blog** - Articles on AI, education, and technology
 - **Contact Form** - EmailJS integration for direct messaging
 

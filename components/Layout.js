@@ -15,7 +15,7 @@ export default function Layout({ children, title = "Daniel Tham Portfolio" }) {
         { href: "/", label: "Home" },
         { href: "/services/piano-lessons", label: "Piano Lessons" },
         { href: "/experience", label: "Experience" },
-        { href: "/projects", label: "Other Work" },
+        { href: "/projects", label: "Projects" },
         { href: "/blog", label: "Blog" },
         { href: "/contact", label: "Contact" },
     ];
@@ -37,7 +37,7 @@ export default function Layout({ children, title = "Daniel Tham Portfolio" }) {
         <div className="min-h-screen flex flex-col">
             <Head>
                 <title>{title}</title>
-                <meta name="description" content="Daniel Tham - Education Assistant & Piano Teacher" />
+                <meta name="description" content="Daniel Tham teaches kids piano and code in Coquitlam, BC, designs STEM curricula for schools, and builds learning tools like QuizNotes." />
                 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
                 <link rel="icon" href="/favicon.ico" />
             </Head>
@@ -151,7 +151,7 @@ export default function Layout({ children, title = "Daniel Tham Portfolio" }) {
                                 </span>
                             </Link>
                             <p className="text-[#9c8b73] text-sm leading-relaxed max-w-sm mb-6">
-                                Education Assistant and piano teacher passionate about supporting students in the classroom and helping young musicians grow through music.
+                                Educator and developer in Coquitlam, BC. I teach piano, support students in the classroom, design STEM curricula for schools, and build learning tools like QuizNotes.
                             </p>
                             <div className="flex gap-3">
                                 <a
@@ -206,7 +206,7 @@ export default function Layout({ children, title = "Daniel Tham Portfolio" }) {
                         {/* Services */}
                         <div>
                             <h4 className="font-semibold text-sm uppercase tracking-wider text-[#6b5d4c] mb-4">
-                                Services
+                                Teaching & Work
                             </h4>
                             <ul className="space-y-3">
                                 <li>
@@ -215,19 +215,19 @@ export default function Layout({ children, title = "Daniel Tham Portfolio" }) {
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link href="/experience" className="text-sm text-[#9c8b73] hover:text-amber-500 transition-colors">
-                                        Experience
+                                    <Link href="/services" className="text-sm text-[#9c8b73] hover:text-amber-500 transition-colors">
+                                        Coding, 3D & AI Lessons
                                     </Link>
                                 </li>
                                 <li>
                                     <Link href="/projects" className="text-sm text-[#9c8b73] hover:text-amber-500 transition-colors">
-                                        Other Work
+                                        Projects
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link href="/services" className="text-sm text-[#9c8b73] hover:text-amber-500 transition-colors">
-                                        All Services
-                                    </Link>
+                                    <a href="https://www.quiznotes.ca/" target="_blank" rel="noopener noreferrer" className="text-sm text-[#9c8b73] hover:text-amber-500 transition-colors">
+                                        QuizNotes
+                                    </a>
                                 </li>
                             </ul>
                         </div>
@@ -236,7 +236,7 @@ export default function Layout({ children, title = "Daniel Tham Portfolio" }) {
                     {/* Bottom Bar */}
                     <div className="pt-8 border-t border-[#efe3cd] flex flex-col sm:flex-row items-center justify-between gap-4">
                         <p className="text-xs text-[#9c8b73]">
-                            © 2025 Daniel Tham. All rights reserved.
+                            © {new Date().getFullYear()} Daniel Tham. All rights reserved.
                         </p>
                         <p className="text-xs text-[#b3a48c]">
                             Built with Next.js & Tailwind CSS

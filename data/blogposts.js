@@ -7,7 +7,7 @@ export const blogPosts = [
         readTime: "6 min read",
         author: {
             name: "Daniel Tham",
-            role: "Education Assistant & Piano Teacher",
+            role: "Educator & Developer",
             image: "/profile-image.jpg",
         },
         image: "/classroom.png",

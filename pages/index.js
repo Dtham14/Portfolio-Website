@@ -4,18 +4,20 @@ import Image from "next/image";
 import {
     FaMusic,
     FaChalkboardTeacher,
+    FaCode,
     FaArrowRight,
     FaGraduationCap,
     FaQuoteLeft,
     FaStar,
     FaBriefcase,
+    FaExternalLinkAlt,
 } from "react-icons/fa";
 import { testimonials } from "../data/testimonials";
 import { experience } from "../data/experience";
 
 export default function Home() {
     return (
-        <Layout title="Daniel Tham - Education Assistant & Piano Teacher">
+        <Layout title="Daniel Tham - Educator, Curriculum Designer & Developer">
             {/* Hero Section */}
             <section className="relative min-h-[90vh] flex items-center overflow-hidden">
                 {/* Background Elements */}
@@ -45,14 +47,13 @@ export default function Home() {
 
                         {/* Main Heading */}
                         <h1 className="animate-fade-up stagger-2 text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] mb-6">
-                            Empowering learners through{" "}
-                            <span className="text-gradient">education</span> &{" "}
-                            <span className="text-gradient">music</span>
+                            I teach kids <span className="text-gradient">music</span> and{" "}
+                            <span className="text-gradient">code</span>, and build tools that help them learn.
                         </h1>
 
                         {/* Subtitle */}
                         <p className="animate-fade-up stagger-3 text-xl md:text-2xl text-[#6b5d4c] leading-relaxed mb-8 max-w-2xl">
-                            Education Assistant supporting IEP students, and a piano teacher helping young musicians ages 4–12 build confidence through music.
+                            Education Assistant and piano teacher in Coquitlam, BC. Former STEM curriculum manager for 25+ partner schools. Creator of QuizNotes, a gamified music theory platform.
                         </p>
 
                         {/* CTA Buttons */}
@@ -61,24 +62,25 @@ export default function Home() {
                                 Book a Piano Lesson
                                 <FaArrowRight className="text-sm transition-transform group-hover:translate-x-1" />
                             </Link>
-                            <Link href="/contact" className="btn-secondary">
-                                Get In Touch
+                            <Link href="/projects" className="btn-secondary group">
+                                <FaCode className="text-sm" />
+                                See What I&apos;ve Built
                             </Link>
                             <Link href="/experience" className="btn-secondary group">
                                 <FaGraduationCap className="text-sm" />
-                                Experience & Education
+                                Experience
                             </Link>
                         </div>
 
                         {/* Stats */}
                         <div className="animate-fade-up stagger-5 mt-16 flex flex-wrap gap-8 md:gap-12">
                             <div>
-                                <div className="text-3xl md:text-4xl font-bold text-gradient">4–12</div>
-                                <div className="text-sm text-[#9c8b73] mt-1">Ages Taught (Piano)</div>
+                                <div className="text-3xl md:text-4xl font-bold text-gradient">25+</div>
+                                <div className="text-sm text-[#9c8b73] mt-1">Schools Using My Curricula</div>
                             </div>
                             <div>
-                                <div className="text-3xl md:text-4xl font-bold text-gradient">1-on-1</div>
-                                <div className="text-sm text-[#9c8b73] mt-1">In-Person Lessons</div>
+                                <div className="text-3xl md:text-4xl font-bold text-gradient">4–12</div>
+                                <div className="text-sm text-[#9c8b73] mt-1">Ages I Teach</div>
                             </div>
                             <div>
                                 <div className="text-3xl md:text-4xl font-bold text-gradient">3+</div>
@@ -92,6 +94,63 @@ export default function Home() {
                 <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-fade-in stagger-6">
                     <div className="w-6 h-10 rounded-full border-2 border-[#e7dac3] flex items-start justify-center p-2">
                         <div className="w-1 h-2 bg-amber-500 rounded-full animate-bounce" />
+                    </div>
+                </div>
+            </section>
+
+            {/* What I Do - Three Doors */}
+            <section className="py-24 relative">
+                <div className="max-w-6xl mx-auto px-6">
+                    <div className="text-center mb-16">
+                        <span className="badge mb-4">What I Do</span>
+                        <h2 className="section-title">Three things, one approach</h2>
+                        <p className="section-subtitle mx-auto">
+                            Everything I do comes back to the same idea: students learn best when they&apos;re building something real.
+                        </p>
+                    </div>
+
+                    <div className="grid md:grid-cols-3 gap-6">
+                        <Link href="/services/piano-lessons" className="glass-card glass-card-hover p-8 flex flex-col group">
+                            <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-amber-500/20 to-orange-600/20 flex items-center justify-center mb-6">
+                                <FaMusic className="text-2xl text-amber-500" />
+                            </div>
+                            <span className="text-xs font-medium text-amber-500 uppercase tracking-wider mb-2">Now booking</span>
+                            <h3 className="text-xl font-semibold mb-3 group-hover:text-amber-500 transition-colors">Piano Lessons</h3>
+                            <p className="text-[#6b5d4c] text-sm leading-relaxed flex-grow">
+                                1-on-1, in-person lessons for ages 4–12 at Simusique Studio in Coquitlam. Note reading, technique, ear training, and performance prep.
+                            </p>
+                            <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-amber-500">
+                                Book a lesson <FaArrowRight className="text-xs transition-transform group-hover:translate-x-1" />
+                            </span>
+                        </Link>
+
+                        <Link href="/services" className="glass-card glass-card-hover p-8 flex flex-col group">
+                            <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-amber-500/20 to-orange-600/20 flex items-center justify-center mb-6">
+                                <FaChalkboardTeacher className="text-2xl text-amber-500" />
+                            </div>
+                            <span className="text-xs font-medium text-amber-500 uppercase tracking-wider mb-2">Schools & learners</span>
+                            <h3 className="text-xl font-semibold mb-3 group-hover:text-amber-500 transition-colors">STEM Teaching & Curriculum</h3>
+                            <p className="text-[#6b5d4c] text-sm leading-relaxed flex-grow">
+                                Coding, robotics, 3D modeling, and AI literacy for K–8. I&apos;ve written Python, Scratch, and Micro:bit curricula used across 25+ partner schools.
+                            </p>
+                            <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-amber-500">
+                                See lessons <FaArrowRight className="text-xs transition-transform group-hover:translate-x-1" />
+                            </span>
+                        </Link>
+
+                        <Link href="/projects" className="glass-card glass-card-hover p-8 flex flex-col group">
+                            <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-amber-500/20 to-orange-600/20 flex items-center justify-center mb-6">
+                                <FaCode className="text-2xl text-amber-500" />
+                            </div>
+                            <span className="text-xs font-medium text-amber-500 uppercase tracking-wider mb-2">Building</span>
+                            <h3 className="text-xl font-semibold mb-3 group-hover:text-amber-500 transition-colors">Tools for Learning</h3>
+                            <p className="text-[#6b5d4c] text-sm leading-relaxed flex-grow">
+                                I built QuizNotes, a gamified music theory platform with ear training, leaderboards, and classroom tools for teachers. CS degree from SFU.
+                            </p>
+                            <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-amber-500">
+                                View projects <FaArrowRight className="text-xs transition-transform group-hover:translate-x-1" />
+                            </span>
+                        </Link>
                     </div>
                 </div>
             </section>
@@ -118,8 +177,8 @@ export default function Home() {
                                                 />
                                             </div>
                                             <h3 className="text-2xl font-semibold mb-2">Daniel Tham</h3>
-                                            <p className="text-[#6b5d4c]">Education Assistant</p>
-                                            <p className="text-[#6b5d4c]">Piano Teacher</p>
+                                            <p className="text-[#6b5d4c]">Educator & Curriculum Designer</p>
+                                            <p className="text-[#6b5d4c]">Developer, QuizNotes</p>
                                         </div>
                                     </div>
                                 </div>
@@ -128,7 +187,7 @@ export default function Home() {
                                     <FaMusic />
                                 </div>
                                 <div className="hidden sm:flex absolute -bottom-4 -left-4 w-16 h-16 glass-card rounded-2xl items-center justify-center text-amber-500 text-2xl animate-float" style={{animationDuration: '4s', animationDelay: '1s'}}>
-                                    <FaChalkboardTeacher />
+                                    <FaCode />
                                 </div>
                             </div>
                         </div>
@@ -137,24 +196,33 @@ export default function Home() {
                         <div>
                             <span className="badge mb-4">About Me</span>
                             <h2 className="section-title">
-                                Passionate about teaching & music
+                                A teacher who builds
                             </h2>
                             <div className="space-y-4 text-[#6b5d4c] leading-relaxed">
                                 <p>
-                                    I&apos;m <span className="text-[#2b2319] font-medium">Daniel Tham</span>, an Education Assistant and piano teacher dedicated to helping students learn, grow, and build confidence — whether that&apos;s in the classroom or at the piano.
+                                    I&apos;m <span className="text-[#2b2319] font-medium">Daniel Tham</span>. I spend my days in a CISVA elementary classroom as an <span className="text-amber-500">Education Assistant</span>, supporting students with Individualized Education Plans, and my evenings teaching <span className="text-amber-500">piano</span> to kids ages 4 to 12 at Simusique Studio in Coquitlam.
                                 </p>
                                 <p>
-                                    As an <span className="text-amber-500">Education Assistant</span> at a CISVA elementary school, I support students with Individualized Education Plans (IEPs), help manage classroom activities, and work alongside the classroom teacher to create a structured, supportive learning environment.
+                                    Before that, I spent two years as an ADST instructor at a CISVA elementary school, teaching coding, robotics, and 3D modeling, while also serving as <span className="text-amber-500">Curriculum Manager</span> at Cloverdale Robotics Learning, where I wrote the Python, Scratch, and Micro:bit programs now used across 25+ partner schools.
                                 </p>
                                 <p>
-                                    I&apos;ve taught <span className="text-amber-500">piano</span> for the past year at Simusique Studio in Coquitlam, BC, teaching students ages 4 to 12 in 1-on-1, in-person lessons, and previously spent two years teaching ADST, coding, robotics, and 3D modeling at CISVA elementary schools — experience that shaped how I approach hands-on, student-centered teaching today.
+                                    I also build software. <span className="text-amber-500">QuizNotes</span> started as a way to make music theory stick for my own students and grew into a full platform with ear training, leaderboards, and classroom tools. Teaching shows me what students get stuck on. Building lets me do something about it.
                                 </p>
                             </div>
-                            <div className="mt-8">
-                                <Link href="/services/piano-lessons" className="btn-secondary group">
-                                    Explore Piano Lessons
+                            <div className="mt-8 flex flex-wrap gap-4">
+                                <Link href="/experience" className="btn-secondary group">
+                                    Full Experience
                                     <FaArrowRight className="text-sm transition-transform group-hover:translate-x-1" />
                                 </Link>
+                                <a
+                                    href="https://www.quiznotes.ca/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="btn-secondary group"
+                                >
+                                    Try QuizNotes
+                                    <FaExternalLinkAlt className="text-xs" />
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -172,7 +240,7 @@ export default function Home() {
                             Where I&apos;ve taught
                         </h2>
                         <p className="section-subtitle mx-auto">
-                            Current roles supporting students in the classroom and at the piano, plus the teaching background behind them
+                            Classroom support, piano instruction, and the STEM curriculum work that shaped how I teach
                         </p>
                     </div>
 
@@ -207,7 +275,7 @@ export default function Home() {
                             What people say
                         </h2>
                         <p className="section-subtitle mx-auto">
-                            Feedback from past coding & STEM tutoring students
+                            From students, parents, and schools I&apos;ve taught coding and STEM with
                         </p>
                     </div>
 
@@ -262,10 +330,10 @@ export default function Home() {
 
                         <div className="relative">
                             <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                                Ready to start lessons?
+                                Let&apos;s work together
                             </h2>
                             <p className="text-[#6b5d4c] text-lg mb-8 max-w-xl mx-auto">
-                                Whether you&apos;re looking for piano lessons for your child or just want to say hello, I&apos;d love to hear from you.
+                                Looking for piano lessons for your child, a coding or STEM program for your school, or want to talk about QuizNotes? I&apos;d love to hear from you.
                             </p>
                             <div className="flex flex-wrap justify-center gap-4">
                                 <Link href="/contact" className="btn-primary group">
@@ -273,7 +341,7 @@ export default function Home() {
                                     <FaArrowRight className="text-sm transition-transform group-hover:translate-x-1" />
                                 </Link>
                                 <Link href="/projects" className="btn-secondary">
-                                    See Past Work
+                                    Explore Projects
                                 </Link>
                             </div>
                         </div>
