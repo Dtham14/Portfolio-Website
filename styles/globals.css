@@ -3,11 +3,8 @@
 @tailwind utilities;
 
 :root {
-  /* Sampled from the backdrop of the portrait, so the photo sits in the page */
-  --sky: #b4c2e7;
-
-  --bg-primary: #f4f6fa;
-  --bg-secondary: #e8edf6;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f4f6fa;
   --bg-card: #ffffff;
 
   --text-primary: #14213d;
@@ -16,21 +13,11 @@
 
   --border: #d5ddea;
 
-  /* One colour per kind of work */
-  --classroom: #f6b93b; /* school-bus yellow */
-  --piano: #a3223a; /* the red felt behind piano keys */
-  --coding: #17624a; /* chalkboard green */
-  --software: #2352b8; /* QuizNotes blue */
-
-  /* Accent as RGB channels, so Tailwind opacity modifiers work */
+  /* The only accent colour, for links and small highlights. RGB channels, so Tailwind opacity modifiers work */
   --accent-rgb: 35 82 184;
   --accent: rgb(var(--accent-rgb));
   --accent-muted: rgb(var(--accent-rgb) / 0.1);
 }
-
-[data-area="piano"] { --accent-rgb: 163 34 58; }
-[data-area="coding"] { --accent-rgb: 23 98 74; }
-[data-area="software"] { --accent-rgb: 35 82 184; }
 
 * {
   box-sizing: border-box;

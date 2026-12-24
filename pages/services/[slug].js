@@ -51,7 +51,7 @@ export default function ServiceDetail({ slug }) {
     };
 
     return (
-        <Layout title={`${service.title} - Daniel Tham`} description={service.shortDescription} area="piano">
+        <Layout title={`${service.title} - Daniel Tham`} description={service.shortDescription}>
             {/* Header */}
             <section className="py-16 relative overflow-hidden">
 

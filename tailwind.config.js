@@ -10,8 +10,7 @@ module.exports = {
         display: ['var(--font-display)', 'sans-serif'],
       },
       colors: {
-        // `amber` is the site accent. It follows the page's `data-area`
-        // (see styles/globals.css).
+        // `amber` is the site accent, set in styles/globals.css.
         amber: {
           500: 'rgb(var(--accent-rgb) / <alpha-value>)',
           400: 'rgb(var(--accent-rgb) / <alpha-value>)',

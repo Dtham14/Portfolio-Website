@@ -9,8 +9,7 @@ import { HiMenuAlt4, HiX } from "react-icons/hi";
 const DEFAULT_DESCRIPTION =
     "Daniel Tham is a teacher and developer in the Lower Mainland, BC. Classroom support, piano lessons, coding curriculum, and QuizNotes, theory homework that marks itself.";
 
-// `area` picks the accent colour: classroom, piano, coding or software.
-export default function Layout({ children, title = "Daniel Tham Portfolio", description = DEFAULT_DESCRIPTION, area }) {
+export default function Layout({ children, title = "Daniel Tham Portfolio", description = DEFAULT_DESCRIPTION }) {
     const router = useRouter();
     const [scrolled, setScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -41,7 +40,7 @@ export default function Layout({ children, title = "Daniel Tham Portfolio", desc
     };
 
     return (
-        <div className="min-h-screen flex flex-col" data-area={area}>
+        <div className="min-h-screen flex flex-col">
             <Head>
                 <title>{title}</title>
                 <meta name="description" content={description} />
@@ -56,14 +55,13 @@ export default function Layout({ children, title = "Daniel Tham Portfolio", desc
             <nav
                 className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
                     scrolled
-                        ? "py-3 bg-[#f4f6fa]/80 backdrop-blur-xl border-b border-[#d5ddea]"
+                        ? "py-3 bg-white/90 backdrop-blur-xl border-b border-[#d5ddea]"
                         : "py-5 bg-transparent"
                 }`}
             >
                 <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
                     {/* Logo */}
                     <Link href="/" className="flex items-center gap-3">
-                        <Image src="/icon.svg" alt="" width={32} height={32} unoptimized />
                         <span className="font-display font-bold text-xl">
                             Daniel Tham
                         </span>
@@ -150,13 +148,12 @@ export default function Layout({ children, title = "Daniel Tham Portfolio", desc
             </main>
 
             {/* Footer */}
-            <footer className="border-t border-[#d5ddea] bg-[#f4f6fa]">
+            <footer className="border-t border-[#d5ddea]">
                 <div className="max-w-6xl mx-auto px-6 py-16">
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
                         {/* Brand */}
                         <div className="md:col-span-2">
                             <Link href="/" className="flex items-center gap-3 mb-4">
-                                <Image src="/icon.svg" alt="" width={32} height={32} unoptimized />
                                 <span className="font-display font-bold text-xl">
                                     Daniel Tham
                                 </span>

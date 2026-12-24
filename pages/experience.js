@@ -5,7 +5,7 @@ import { FaBriefcase, FaGraduationCap, FaArrowRight, FaMusic } from "react-icons
 
 export default function Experience() {
     return (
-        <Layout title="Experience & Education - Daniel Tham" area="coding">
+        <Layout title="Experience & Education - Daniel Tham">
             {/* Header */}
             <section className="py-16 relative overflow-hidden">
 

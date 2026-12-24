@@ -56,7 +56,7 @@ export default function Projects() {
     };
 
     return (
-        <Layout title="Projects - Daniel Tham" area="software">
+        <Layout title="Projects - Daniel Tham">
             {/* Header */}
             <section className="py-16 relative overflow-hidden">
 
