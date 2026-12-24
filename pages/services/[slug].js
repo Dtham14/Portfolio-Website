@@ -1,8 +1,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import Layout from "../../components/Layout";
+import PageHeader from "../../components/PageHeader";
 import { services } from "../../data/services";
-import { FaCheck, FaArrowLeft, FaUsers, FaClock, FaTrophy } from "react-icons/fa";
+import { FaCheck, FaUsers, FaClock, FaTrophy } from "react-icons/fa";
 import emailjs from "emailjs-com";
 
 export function getStaticPaths() {
@@ -52,37 +53,16 @@ export default function ServiceDetail({ slug }) {
 
     return (
         <Layout title={`${service.title} - Daniel Tham`} description={service.shortDescription}>
-            {/* Header */}
-            <section className="py-16 relative overflow-hidden">
-
-                <div className="relative max-w-4xl mx-auto px-6">
-                    <Link
-                        href="/"
-                        className="inline-flex items-center gap-2 text-sm text-[#5a6781] hover:text-amber-500 transition-colors mb-8"
-                    >
-                        <FaArrowLeft className="text-xs" />
-                        Back to Home
-                    </Link>
-
-                    <div className="flex flex-col md:flex-row md:items-center gap-6 mb-8">
-                        <div className="w-20 h-20 rounded-lg bg-amber-500/10 flex items-center justify-center">
-                            <service.icon className="text-4xl text-amber-500" />
-                        </div>
-                        <div>
-                            <h1 className="text-4xl md:text-5xl font-bold mb-2">{service.title}</h1>
-                            <div className="flex flex-wrap items-center gap-4 text-sm text-[#43506b]">
-                                <span className="text-2xl font-bold text-amber-500">{service.rate}</span>
-                                <span className="px-3 py-1 bg-[#d5ddea] rounded-full">{service.format}</span>
-                            </div>
-                            <a href="#ask" className="btn-primary mt-5 md:hidden">Ask about lessons</a>
-                        </div>
-                    </div>
-                </div>
-            </section>
+            <PageHeader title={service.title}>
+                <p className="text-xl md:text-2xl mt-6">
+                    <strong>{service.rate}</strong>, {service.format.charAt(0).toLowerCase() + service.format.slice(1)}
+                </p>
+                <a href="#ask" className="btn-primary mt-8 md:hidden">Ask about lessons</a>
+            </PageHeader>
 
             {/* Content */}
             <section className="pb-24">
-                <div className="max-w-4xl mx-auto px-6">
+                <div className="max-w-6xl mx-auto px-6">
                     <div className="grid md:grid-cols-3 gap-8">
                         {/* Main Content */}
                         <div className="md:col-span-2 space-y-8">

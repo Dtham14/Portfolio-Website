@@ -1,4 +1,5 @@
 import Layout from "../../components/Layout";
+import PageHeader from "../../components/PageHeader";
 import Link from "next/link";
 import Image from "next/image";
 import { blogPosts } from "../../data/blogposts";
@@ -12,20 +13,10 @@ function formatDate(dateString) {
 export default function Blog() {
     return (
         <Layout title="Blog - Daniel Tham">
-            {/* Header */}
-            <section className="py-16 relative overflow-hidden">
-
-                <div className="relative max-w-6xl mx-auto px-6">
-                    <div className="max-w-2xl">
-                        <h1 className="text-4xl md:text-5xl font-bold mb-4">
-                            Insights & Thoughts
-                        </h1>
-                        <p className="text-lg text-[#43506b] leading-relaxed">
-                            Exploring education, teaching, and technology. Dive into tutorials, insights, and lessons learned along the way.
-                        </p>
-                    </div>
-                </div>
-            </section>
+            <PageHeader
+                title="Notes on teaching and technology"
+                intro="What I'm learning about classrooms, music lessons and the tools students use."
+            />
 
             {/* Blog Posts */}
             <section className="pb-24">

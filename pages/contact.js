@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Layout from "../components/Layout";
+import PageHeader from "../components/PageHeader";
 import emailjs from "emailjs-com";
 import { FaEnvelope, FaMapMarkerAlt, FaGithub, FaLinkedin, FaPaperPlane, FaCheck } from "react-icons/fa";
 
@@ -47,18 +48,10 @@ export default function Contact() {
 
     return (
         <Layout title="Contact - Daniel Tham">
-            {/* Header */}
-            <section className="py-16 relative overflow-hidden">
-
-                <div className="relative max-w-6xl mx-auto px-6 text-center">
-                    <h1 className="text-4xl md:text-5xl font-bold mb-4">
-                        Let&apos;s Connect
-                    </h1>
-                    <p className="text-lg text-[#43506b] leading-relaxed max-w-2xl mx-auto">
-                        Piano lessons for your child, QuizNotes for your studio, or just a question. Send me a note and I&apos;ll get back to you within a day or so.
-                    </p>
-                </div>
-            </section>
+            <PageHeader
+                title="Get in touch"
+                intro="Piano lessons for your child, QuizNotes for your studio, or just a question. Send me a note and I'll get back to you within a day or so."
+            />
 
             {/* Contact Section */}
             <section className="pb-24">
@@ -67,7 +60,7 @@ export default function Contact() {
                         {/* Contact Info */}
                         <div className="lg:col-span-2 space-y-8">
                             <div>
-                                <h2 className="text-2xl font-bold mb-6">Get in Touch</h2>
+                                <h2 className="text-2xl font-bold mb-6">Where to find me</h2>
                                 <p className="text-[#43506b] leading-relaxed">
                                     I&apos;m based in the Lower Mainland and teach piano in person at Simusique Studio in Coquitlam. If you run a piano studio and want to try QuizNotes with your students, I&apos;m happy to help you get set up.
                                 </p>

@@ -1,109 +1,44 @@
 import Layout from "../components/Layout";
+import PageHeader from "../components/PageHeader";
 import Link from "next/link";
 import { experience } from "../data/experience";
-import { FaBriefcase, FaGraduationCap, FaArrowRight, FaMusic } from "react-icons/fa";
+
+function Entry({ aside, title, place, children }) {
+    return (
+        <article className="grid md:grid-cols-3 gap-x-16 gap-y-2">
+            <p className="text-lg text-[#5a6781] md:pt-1.5">{aside}</p>
+            <div className="md:col-span-2 max-w-2xl">
+                <h2 className="text-2xl md:text-3xl">{title}</h2>
+                <p className="text-lg mt-1 mb-4">{place}</p>
+                <div className="text-lg text-[#43506b]">{children}</div>
+            </div>
+        </article>
+    );
+}
 
 export default function Experience() {
     return (
         <Layout title="Experience & Education - Daniel Tham">
-            {/* Header */}
-            <section className="py-16 relative overflow-hidden">
+            <PageHeader
+                title="Where I've taught"
+                intro="My current work supporting students in the classroom and at the piano, the curricula I've built, and the background behind how I teach."
+            />
 
-                <div className="relative max-w-4xl mx-auto px-6 text-center">
-                    <h1 className="text-4xl md:text-5xl font-bold mb-4">
-                        Where I&apos;ve Taught
-                    </h1>
-                    <p className="text-lg text-[#43506b] leading-relaxed max-w-2xl mx-auto">
-                        My current work supporting students in the classroom and at the piano, the curricula I&apos;ve built, and the background behind how I teach.
-                    </p>
-                </div>
-            </section>
-
-            {/* Timeline */}
-            <section className="pb-16">
-                <div className="max-w-3xl mx-auto px-6 space-y-6">
-                    {experience.map((item, index) => (
-                        <div key={index} className="glass-card p-8 relative">
-                            <div className="flex items-start gap-4">
-                                <div className="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center flex-shrink-0">
-                                    <FaBriefcase className="text-amber-500" />
-                                </div>
-                                <div className="flex-1">
-                                    <div className="flex flex-wrap items-center gap-3 mb-1">
-                                        <h2 className="text-xl font-semibold">{item.role}</h2>
-                                        {item.current && (
-                                            <span className="px-2 py-0.5 text-xs font-medium bg-amber-500/10 text-amber-500 rounded-full">
-                                                Current
-                                            </span>
-                                        )}
-                                    </div>
-                                    <p className="text-sm text-[#5a6781] mb-4">
-                                        {item.org} · {item.period}
-                                    </p>
-                                    <ul className="space-y-2">
-                                        {item.bullets.map((bullet, i) => (
-                                            <li key={i} className="flex items-start gap-2 text-[#43506b] text-sm leading-relaxed">
-                                                <span className="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 flex-shrink-0" />
-                                                {bullet}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                    {item.curriculumLink && (
-                                        <div className="mt-4">
-                                            <Link
-                                                href={item.curriculumLink}
-                                                className="inline-flex items-center gap-2 text-sm font-medium text-amber-500 hover:text-amber-400 transition-colors"
-                                            >
-                                                <FaMusic className="text-xs" />
-                                                View piano curriculum
-                                                <FaArrowRight className="text-xs" />
-                                            </Link>
-                                        </div>
-                                    )}
-                                </div>
-                            </div>
-                        </div>
+            <section className="pb-24">
+                <div className="max-w-6xl mx-auto px-6 space-y-16">
+                    {experience.map((item) => (
+                        <Entry key={item.role} aside={item.period} title={item.role} place={item.org}>
+                            <ul className="list-disc pl-5 space-y-2 marker:text-[#8a9ccb]">
+                                {item.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+                            </ul>
+                            {item.curriculumLink && (
+                                <Link href={item.curriculumLink} className="text-link mt-4">Piano lessons and curriculum</Link>
+                            )}
+                        </Entry>
                     ))}
-                </div>
-            </section>
-
-            {/* Academic Background */}
-            <section className="pb-24">
-                <div className="max-w-3xl mx-auto px-6">
-                    <div className="glass-card p-8">
-                        <div className="flex items-start gap-4">
-                            <div className="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center flex-shrink-0">
-                                <FaGraduationCap className="text-amber-500" />
-                            </div>
-                            <div>
-                                <h2 className="text-xl font-semibold mb-1">Education</h2>
-                                <p className="text-sm text-[#5a6781] mb-4">Simon Fraser University · Burnaby, BC</p>
-                                <p className="text-[#43506b] text-sm leading-relaxed">
-                                    Bachelor of Science, Major in Computer Science, Concentration in Information Systems — the technical foundation behind the coding, robotics, and AI curricula I build.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* CTA */}
-            <section className="pb-24">
-                <div className="max-w-4xl mx-auto px-6">
-                    <div className="glass-card p-8 md:p-12 text-center relative overflow-hidden">
-                        <div className="relative">
-                            <h2 className="text-2xl md:text-3xl font-bold mb-3">
-                                Want the full picture?
-                            </h2>
-                            <p className="text-[#43506b] mb-6 max-w-md mx-auto">
-                                Get in touch and I&apos;m happy to talk through any of it.
-                            </p>
-                            <Link href="/contact" className="btn-primary group">
-                                Get In Touch
-                                <FaArrowRight className="text-sm transition-transform group-hover:translate-x-1" />
-                            </Link>
-                        </div>
-                    </div>
+                    <Entry aside="June 2024" title="Bachelor of Science, Computer Science" place="Simon Fraser University, Burnaby, BC">
+                        <p>Concentration in Information Systems. It&apos;s the technical foundation behind the coding, robotics, and AI curricula I build.</p>
+                    </Entry>
                 </div>
             </section>
         </Layout>

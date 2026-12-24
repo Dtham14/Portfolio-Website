@@ -58,19 +58,18 @@ export default function BlogPost({ slug }) {
     return (
         <Layout title={`${post.title} - Daniel Tham`} description={post.excerpt}>
             {/* Header */}
-            <section className="py-12 relative overflow-hidden">
-
-                <div className="relative max-w-4xl mx-auto px-6">
+            <section className="bg-[#b4c2e7] -mt-24 pt-36 pb-12 mb-12">
+                <div className="max-w-4xl mx-auto px-6">
                     <Link
                         href="/blog"
-                        className="inline-flex items-center gap-2 text-sm text-[#5a6781] hover:text-amber-500 transition-colors mb-8"
+                        className="inline-flex items-center gap-2 text-sm text-[#14213d] hover:underline transition-colors mb-8"
                     >
                         <FaArrowLeft className="text-xs" />
                         Back to Blog
                     </Link>
 
                     {/* Meta info */}
-                    <div className="flex flex-wrap items-center gap-4 text-sm text-[#5a6781] mb-4">
+                    <div className="flex flex-wrap items-center gap-4 text-sm text-[#14213d] mb-4">
                         <div className="flex items-center gap-2">
                             <FaCalendar className="text-xs" />
                             {formatDate(post.date)}
@@ -87,7 +86,7 @@ export default function BlogPost({ slug }) {
                         {post.title}
                     </h1>
 
-                    <p className="text-xl text-[#43506b] leading-relaxed mb-8">{post.excerpt}</p>
+                    <p className="text-xl text-[#14213d] leading-relaxed mb-8">{post.excerpt}</p>
 
                     {/* Author Card */}
                     <div className="flex items-center gap-4 p-4 glass-card rounded-xl">
@@ -101,7 +100,7 @@ export default function BlogPost({ slug }) {
                         </div>
                         <div>
                             <p className="font-semibold">{post.author.name}</p>
-                            <p className="text-sm text-[#5a6781]">{post.author.role}</p>
+                            <p className="text-sm text-[#14213d]">{post.author.role}</p>
                         </div>
                     </div>
                 </div>

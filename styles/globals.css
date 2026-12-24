@@ -3,6 +3,9 @@
 @tailwind utilities;
 
 :root {
+  /* Sampled from the backdrop of the portrait */
+  --sky: #b4c2e7;
+
   --bg-primary: #ffffff;
   --bg-secondary: #f4f6fa;
   --bg-card: #ffffff;
@@ -14,7 +17,7 @@
   --border: #d5ddea;
 
   /* The only accent colour, for links and small highlights. RGB channels, so Tailwind opacity modifiers work */
-  --accent-rgb: 35 82 184;
+  --accent-rgb: 52 78 148;
   --accent: rgb(var(--accent-rgb));
   --accent-muted: rgb(var(--accent-rgb) / 0.1);
 }
@@ -41,10 +44,10 @@ body {
 
 /* Typography */
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display), sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
+  font-family: var(--font-display), serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
 }
 
 a {
@@ -95,7 +98,7 @@ a {
   .glass-card {
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 4px;
   }
 
   .glass-card-hover:hover {
@@ -114,6 +117,21 @@ a {
   to { opacity: 1; }
 }
 
+.text-link {
+  display: inline-block;
+  padding: 0.25rem 0;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--sky);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+.text-link:hover {
+  text-decoration-color: currentColor;
+}
+
 /* Button styles */
 .btn-primary {
   display: inline-flex;
@@ -126,7 +144,7 @@ a {
   font-family: inherit;
   font-weight: 600;
   font-size: 1rem;
-  border-radius: 6px;
+  border-radius: 4px;
   border: none;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -147,7 +165,7 @@ a {
   font-family: inherit;
   font-weight: 600;
   font-size: 1rem;
-  border-radius: 6px;
+  border-radius: 4px;
   border: 1px solid var(--border);
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -202,7 +220,7 @@ a {
   padding: 0.375rem 0.875rem;
   background: var(--accent-muted);
   color: var(--accent);
-  font-family: var(--font-display), sans-serif;
+  font-family: var(--font-display), serif;
   font-size: 0.875rem;
   font-weight: 700;
   border-radius: 9999px;

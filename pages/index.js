@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import Layout from "../components/Layout";
+import WorkTimeline from "../components/WorkTimeline";
+import { experience } from "../data/experience";
 import { testimonials } from "../data/testimonials";
 import styles from "../styles/Home.module.css";
 
@@ -30,63 +32,79 @@ const work = [
     },
 ];
 
-export default function Home() {
+const timeline = [
+    ...experience.map(({ role, shortRole, start, end, period }) => ({
+        name: shortRole || role,
+        start,
+        end: end || null,
+        period,
+        kind: "teaching",
+    })),
+    { name: "QuizNotes", start: "2025-12", end: null, period: "Dec 2025 – Present", kind: "building" },
+].sort((a, b) => a.start.localeCompare(b.start));
+
+export function getStaticProps() {
+    return { props: { now: new Date().toISOString().slice(0, 7) } };
+}
+
+export default function Home({ now }) {
+    const [featured, ...others] = [...testimonials].reverse();
+
     return (
         <Layout title="Daniel Tham - A teacher who builds">
             <section className={styles.hero}>
-                <div>
-                    <h1>A teacher who builds</h1>
-                    <p>
-                        I&apos;m Daniel Tham. I support students in the classroom, teach piano, and make software that helps people learn.
-                    </p>
-                    <Link href="/contact" className="btn-primary">Get in touch</Link>
+                <div className={styles.heroInner}>
+                    <h1>A teacher who&nbsp;builds</h1>
+                    <Image
+                        src="/portrait.webp"
+                        alt="Daniel Tham"
+                        width={732}
+                        height={603}
+                        priority
+                        sizes="(max-width: 767px) 90vw, 600px"
+                    />
+                    <div className={styles.intro}>
+                        <p>
+                            I&apos;m Daniel Tham. I support students in the classroom, teach piano, and make software that helps people learn.
+                        </p>
+                        <Link href="/contact" className="btn-primary">Get in touch</Link>
+                    </div>
                 </div>
-                <Image
-                    src="/profile-image.jpg"
-                    alt="Daniel Tham"
-                    width={800}
-                    height={800}
-                    priority
-                    sizes="(max-width: 767px) 100vw, 440px"
-                />
             </section>
 
-            <section className={styles.work} aria-labelledby="work-title">
-                <h2 id="work-title">What I do</h2>
+            <section className={styles.work} aria-label="What I do">
                 {work.map(({ title, body, links }) => (
                     <article key={title}>
-                        <h3>{title}</h3>
-                        <div>
-                            <p>{body}</p>
-                            {links.map(({ href, label, external }) => (
-                                <Link key={href} href={href} {...(external && { target: "_blank", rel: "noopener noreferrer" })}>
-                                    {label}
-                                </Link>
-                            ))}
-                        </div>
+                        <h2>{title}</h2>
+                        <p>{body}</p>
+                        {links.map(({ href, label, external }) => (
+                            <Link key={href} href={href} className="text-link" {...(external && { target: "_blank", rel: "noopener noreferrer" })}>
+                                {label}
+                            </Link>
+                        ))}
                     </article>
                 ))}
             </section>
 
             <section className={styles.why}>
                 <div>
-                    <h2>Teaching shows me the problem. Building lets me fix it.</h2>
+                    <h2>
+                        <span>Teaching shows me the problem.</span> <span>Building lets me fix it.</span>
+                    </h2>
                     <p>
                         I have a computer science degree from Simon Fraser University, and I spend my days with young learners. Each side makes the other better: students learn best when they&apos;re making something real, and so do I.
                     </p>
+                    <WorkTimeline roles={timeline} now={now} />
                 </div>
             </section>
 
-            <section className={styles.quotes} aria-labelledby="quotes-title">
-                <h2 id="quotes-title">From coding and STEM classes</h2>
-                <div>
-                    {testimonials.map(({ name, role, content }) => (
-                        <figure key={name}>
-                            <blockquote>{content}</blockquote>
-                            <figcaption>{name}, {role.toLowerCase()}</figcaption>
-                        </figure>
-                    ))}
-                </div>
+            <section className={styles.quotes} aria-label="Testimonials">
+                {[featured, ...others].map(({ name, role, content }) => (
+                    <figure key={name}>
+                        <blockquote>{content}</blockquote>
+                        <figcaption>{name}, {role.toLowerCase()}</figcaption>
+                    </figure>
+                ))}
             </section>
         </Layout>
     );

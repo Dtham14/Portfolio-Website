@@ -1,4 +1,5 @@
 import Layout from "../components/Layout";
+import PageHeader from "../components/PageHeader";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -57,20 +58,10 @@ export default function Projects() {
 
     return (
         <Layout title="Projects - Daniel Tham">
-            {/* Header */}
-            <section className="py-16 relative overflow-hidden">
-
-                <div className="relative max-w-6xl mx-auto px-6">
-                    <div className="max-w-2xl">
-                        <h1 className="text-4xl md:text-5xl font-bold mb-4">
-                            Things I&apos;ve built
-                        </h1>
-                        <p className="text-lg text-[#43506b] leading-relaxed">
-                            Teaching shows me where students get stuck. Building lets me do something about it. Here&apos;s the software side of that, starting with the one I use in my own studio.
-                        </p>
-                    </div>
-                </div>
-            </section>
+            <PageHeader
+                title="Things I've built"
+                intro="Teaching shows me where students get stuck. Building lets me do something about it. Here's the software side of that, starting with the one I use in my own studio."
+            />
 
             {/* Featured Case Study */}
             <section className="pb-16">

@@ -1,7 +1,7 @@
-import { Atkinson_Hyperlegible_Next, Gabarito } from 'next/font/google'
+import { Atkinson_Hyperlegible_Next, Besley } from 'next/font/google'
 import '../styles/globals.css'
 
-const display = Gabarito({ subsets: ['latin'] })
+const display = Besley({ subsets: ['latin'] })
 const body = Atkinson_Hyperlegible_Next({ subsets: ['latin'] })
 
 function MyApp({ Component, pageProps }) {
