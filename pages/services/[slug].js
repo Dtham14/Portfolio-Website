@@ -19,7 +19,9 @@ export default function ServiceDetail({ slug }) {
         <Layout title={`${service.title} - Daniel Tham`} description={service.shortDescription}>
             <PageHeader title={service.title}>
                 <p className="text-xl md:text-2xl mt-6">
-                    <strong>{service.rate}</strong>, {service.format.charAt(0).toLowerCase() + service.format.slice(1)}
+                    {service.format}
+                    <br />
+                    {service.rate}
                 </p>
                 <a href={service.bookingUrl} target="_blank" rel="noopener noreferrer" className="btn-primary mt-8">
                     Book a lesson
@@ -94,7 +96,7 @@ export default function ServiceDetail({ slug }) {
                                     Book a lesson
                                 </a>
                                 <p className="text-[#43506b] mt-6">
-                                    Have a question first? <Link href="/contact" className="text-link">Send me a message</Link>
+                                    Questions about lessons or rates? <Link href="/contact" className="text-link">Send me a message</Link>
                                 </p>
                             </div>
                         </div>

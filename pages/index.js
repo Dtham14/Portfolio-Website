@@ -19,7 +19,7 @@ const work = [
         title: "Piano lessons",
         body: "I teach one-on-one lessons to kids ages 4 to 12 at Simusique Studio in Coquitlam. Beginners start with Faber Piano Adventures, then move into the RCM curriculum.",
         links: [
-            { href: "/services/piano-lessons", label: "Lessons and rates" },
+            { href: "/services/piano-lessons", label: "About the lessons" },
             { href: pianoLessons.bookingUrl, label: "Book a lesson", external: true },
         ],
     },

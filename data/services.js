@@ -21,7 +21,7 @@ export const services = [
             "Parents looking for a patient, structured in-person teacher"
         ],
         icon: FaMusic,
-        rate: "$60/hour",
+        rate: "Rates depend on the student's level",
         bookingUrl: "https://www.simusique.ca/sign-up-for-a-class",
         format: "In-person at Simusique Studio, Coquitlam, BC",
         outcome: "Steady progress through the RCM and Faber levels, and growing confidence at the piano",
