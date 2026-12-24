@@ -57,10 +57,8 @@ export default function Layout({ children, title = "Daniel Tham Portfolio", desc
 
             {/* Navigation */}
             <nav
-                className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-                    scrolled
-                        ? "py-3 bg-white/90 backdrop-blur-xl border-b border-[#d5ddea]"
-                        : "py-5 bg-transparent"
+                className={`fixed top-0 left-0 right-0 z-50 bg-[#b4c2e7] transition-all duration-300 ${
+                    scrolled ? "py-3" : "py-5"
                 }`}
             >
                 <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
@@ -115,7 +113,7 @@ export default function Layout({ children, title = "Daniel Tham Portfolio", desc
 
                 {/* Mobile Menu */}
                 {mobileMenuOpen && (
-                    <div className="md:hidden absolute top-full left-0 right-0 bg-[#e8edf6] border-b border-[#d5ddea] py-4 animate-fade-in">
+                    <div className="md:hidden absolute top-full left-0 right-0 bg-[#b4c2e7] py-4 animate-fade-in">
                         <ul className="max-w-6xl mx-auto px-6 space-y-1">
                             {menuLinks.map((link) => (
                                 <li key={link.href}>
@@ -125,7 +123,7 @@ export default function Layout({ children, title = "Daniel Tham Portfolio", desc
                                         className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
                                             isActive(link.href)
                                                 ? "bg-[#ffffff] text-amber-500"
-                                                : "text-[#43506b] hover:bg-[#ffffff] hover:text-[#14213d]"
+                                                : "text-[#14213d] hover:bg-[#ffffff]"
                                         }`}
                                     >
                                         {link.label}
