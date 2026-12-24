@@ -156,7 +156,7 @@ export default function Layout({ children, title = "Daniel Tham Portfolio", desc
                 <div className="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-12">
                     <div>
                         <p className="font-display text-3xl md:text-4xl leading-tight max-w-[18ch]">
-                            Lessons, your school, or QuizNotes: write to me.
+                            Have a question? Send me an email.
                         </p>
                         <a href="mailto:decodewithdaniel@gmail.com" className="inline-block mt-6 text-lg underline underline-offset-4 hover:decoration-2">
                             decodewithdaniel@gmail.com
