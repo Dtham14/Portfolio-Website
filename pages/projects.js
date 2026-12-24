@@ -56,20 +56,16 @@ export default function Projects() {
     };
 
     return (
-        <Layout title="Projects - Daniel Tham">
+        <Layout title="Projects - Daniel Tham" area="software">
             {/* Header */}
             <section className="py-16 relative overflow-hidden">
-                <div className="absolute inset-0 overflow-hidden">
-                    <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl" />
-                </div>
 
                 <div className="relative max-w-6xl mx-auto px-6">
                     <div className="max-w-2xl">
-                        <span className="badge mb-4">Projects</span>
                         <h1 className="text-4xl md:text-5xl font-bold mb-4">
-                            Things I&apos;ve <span className="text-gradient">built</span>
+                            Things I&apos;ve built
                         </h1>
-                        <p className="text-lg text-[#6b5d4c] leading-relaxed">
+                        <p className="text-lg text-[#43506b] leading-relaxed">
                             Teaching shows me where students get stuck. Building lets me do something about it. Here&apos;s the software side of that, starting with the one I use in my own studio.
                         </p>
                     </div>
@@ -80,10 +76,9 @@ export default function Projects() {
             <section className="pb-16">
                 <div className="max-w-6xl mx-auto px-6">
                     <div className="glass-card overflow-hidden relative">
-                        <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 via-transparent to-orange-600/10" />
                         <div className="relative p-8 md:p-12">
                             <div className="flex flex-col md:flex-row md:items-start gap-8 mb-10">
-                                <div className="w-20 h-20 rounded-2xl overflow-hidden ring-4 ring-amber-500/20 flex-shrink-0 relative">
+                                <div className="w-20 h-20 rounded-lg overflow-hidden ring-4 ring-amber-500/20 flex-shrink-0 relative">
                                     <Image
                                         src={featured.image}
                                         alt="QuizNotes logo"
@@ -92,14 +87,14 @@ export default function Projects() {
                                     />
                                 </div>
                                 <div className="flex-1">
-                                    <span className="text-xs font-medium text-amber-500 uppercase tracking-wider">Featured · Live product</span>
+                                    <span className="text-xs font-medium text-amber-500">Live product</span>
                                     <h2 className="text-3xl md:text-4xl font-bold mt-2 mb-2">{featured.title}</h2>
-                                    <p className="text-lg text-[#6b5d4c]">{featured.tagline}</p>
+                                    <p className="text-lg text-[#43506b]">{featured.tagline}</p>
                                     <div className="flex flex-wrap gap-2 mt-4">
                                         {featured.tags.map((tag) => (
                                             <span
                                                 key={tag}
-                                                className="px-2 py-1 text-xs font-medium bg-[#e7dac3] text-[#6b5d4c] rounded"
+                                                className="px-2 py-1 text-xs font-medium bg-[#d5ddea] text-[#43506b] rounded"
                                             >
                                                 {tag}
                                             </span>
@@ -130,30 +125,30 @@ export default function Projects() {
 
                             <div className="grid md:grid-cols-3 gap-8">
                                 <div>
-                                    <h3 className="font-semibold text-sm uppercase tracking-wider text-amber-500 mb-3">The problem</h3>
-                                    <p className="text-[#6b5d4c] text-sm leading-relaxed">{featured.problem}</p>
+                                    <h3 className="font-semibold text-sm text-amber-500 mb-3">The problem</h3>
+                                    <p className="text-[#43506b] text-sm leading-relaxed">{featured.problem}</p>
                                 </div>
                                 <div>
-                                    <h3 className="font-semibold text-sm uppercase tracking-wider text-amber-500 mb-3">What I built</h3>
-                                    <p className="text-[#6b5d4c] text-sm leading-relaxed">{featured.built}</p>
+                                    <h3 className="font-semibold text-sm text-amber-500 mb-3">What I built</h3>
+                                    <p className="text-[#43506b] text-sm leading-relaxed">{featured.built}</p>
                                 </div>
                                 <div>
-                                    <h3 className="font-semibold text-sm uppercase tracking-wider text-amber-500 mb-3">Who it&apos;s for</h3>
-                                    <p className="text-[#6b5d4c] text-sm leading-relaxed">{featured.audience}</p>
+                                    <h3 className="font-semibold text-sm text-amber-500 mb-3">Who it&apos;s for</h3>
+                                    <p className="text-[#43506b] text-sm leading-relaxed">{featured.audience}</p>
                                 </div>
                             </div>
 
-                            <div className="mt-10 pt-8 border-t border-[#e7dac3]">
-                                <h3 className="font-semibold text-sm uppercase tracking-wider text-[#6b5d4c] mb-4">What&apos;s inside</h3>
+                            <div className="mt-10 pt-8 border-t border-[#d5ddea]">
+                                <h3 className="font-semibold text-sm text-[#43506b] mb-4">What&apos;s inside</h3>
                                 <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-2">
                                     {featured.features.map((item) => (
-                                        <li key={item} className="flex items-start gap-2 text-sm text-[#6b5d4c]">
+                                        <li key={item} className="flex items-start gap-2 text-sm text-[#43506b]">
                                             <FaCheck className="text-amber-500 text-xs flex-shrink-0 mt-1" />
                                             {item}
                                         </li>
                                     ))}
                                 </ul>
-                                <p className="mt-6 text-xs text-[#9c8b73]">{featured.note}</p>
+                                <p className="mt-6 text-xs text-[#5a6781]">{featured.note}</p>
                             </div>
                         </div>
                     </div>
@@ -164,7 +159,6 @@ export default function Projects() {
             <section className="pb-24">
                 <div className="max-w-6xl mx-auto px-6">
                     <div className="mb-8">
-                        <span className="badge mb-4">More Work</span>
                         <h2 className="text-2xl font-bold">Earlier work</h2>
                     </div>
                     <div className="grid gap-8 md:grid-cols-2">
@@ -175,7 +169,6 @@ export default function Projects() {
                             >
                                 {/* Image */}
                                 <div className="relative h-40 overflow-hidden">
-                                    <div className="absolute inset-0 bg-gradient-to-t from-[#fffdf7] to-transparent z-10" />
                                     {project.image ? (
                                         <Image
                                             src={project.image}
@@ -184,7 +177,7 @@ export default function Projects() {
                                             className="object-cover transition-transform duration-500 group-hover:scale-110"
                                         />
                                     ) : (
-                                        <div className="absolute inset-0 bg-gradient-to-br from-[#fffdf7] via-[#e7dac3] to-[#fffdf7] flex items-center justify-center">
+                                        <div className="absolute inset-0 bg-[#e8edf6] flex items-center justify-center">
                                             <div className="text-6xl font-bold text-amber-500/20 group-hover:text-amber-500/30 transition-colors">
                                                 {project.title.split(' ').map(w => w[0]).join('').slice(0, 2)}
                                             </div>
@@ -198,7 +191,7 @@ export default function Projects() {
                                         {project.tags.map((tag, i) => (
                                             <span
                                                 key={i}
-                                                className="px-2 py-1 text-xs font-medium bg-[#e7dac3] text-[#6b5d4c] rounded"
+                                                className="px-2 py-1 text-xs font-medium bg-[#d5ddea] text-[#43506b] rounded"
                                             >
                                                 {tag}
                                             </span>
@@ -209,13 +202,13 @@ export default function Projects() {
                                         {project.title}
                                     </h3>
 
-                                    <p className="text-[#6b5d4c] text-sm mb-4">
+                                    <p className="text-[#43506b] text-sm mb-4">
                                         {project.description}
                                     </p>
 
                                     {expandedIndex === index && (
-                                        <div className="mb-4 pt-4 border-t border-[#e7dac3]">
-                                            <p className="text-[#6b5d4c] text-sm leading-relaxed">
+                                        <div className="mb-4 pt-4 border-t border-[#d5ddea]">
+                                            <p className="text-[#43506b] text-sm leading-relaxed">
                                                 {project.fullDescription}
                                             </p>
                                         </div>
@@ -227,7 +220,7 @@ export default function Projects() {
                                                 href={project.repoLink}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="flex items-center gap-2 px-4 py-2 text-sm font-medium bg-[#e7dac3] hover:bg-[#dccba9] rounded-lg transition-colors"
+                                                className="flex items-center gap-2 px-4 py-2 text-sm font-medium bg-[#d5ddea] hover:bg-[#c3cee0] rounded-lg transition-colors"
                                             >
                                                 <FaGithub />
                                                 Code
@@ -238,7 +231,7 @@ export default function Projects() {
                                                 href={project.demoLink}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="flex items-center gap-2 px-4 py-2 text-sm font-medium bg-amber-500 hover:bg-amber-400 text-[#fbf5ea] rounded-lg transition-colors"
+                                                className="flex items-center gap-2 px-4 py-2 text-sm font-medium bg-amber-500 hover:bg-amber-400 text-[#f4f6fa] rounded-lg transition-colors"
                                             >
                                                 <FaExternalLinkAlt className="text-xs" />
                                                 Demo
@@ -246,7 +239,7 @@ export default function Projects() {
                                         )}
                                         <button
                                             onClick={() => toggleExpand(index)}
-                                            className="ml-auto flex items-center gap-1 text-sm text-[#9c8b73] hover:text-amber-500 transition-colors"
+                                            className="ml-auto flex items-center gap-1 text-sm text-[#5a6781] hover:text-amber-500 transition-colors"
                                         >
                                             {expandedIndex === index ? (
                                                 <>
@@ -270,12 +263,11 @@ export default function Projects() {
             <section className="pb-24">
                 <div className="max-w-6xl mx-auto px-6">
                     <div className="glass-card p-8 md:p-12 text-center relative overflow-hidden">
-                        <div className="absolute inset-0 bg-gradient-to-r from-amber-500/5 to-orange-600/5" />
                         <div className="relative">
                             <h2 className="text-2xl md:text-3xl font-bold mb-3">
                                 Want QuizNotes in your studio?
                             </h2>
-                            <p className="text-[#6b5d4c] mb-6 max-w-md mx-auto">
+                            <p className="text-[#43506b] mb-6 max-w-md mx-auto">
                                 I&apos;m happy to walk you through the teacher tools, help you set up your first class, or talk shop about how it&apos;s built.
                             </p>
                             <Link href="/contact" className="btn-primary group">

@@ -49,16 +49,12 @@ export default function Contact() {
         <Layout title="Contact - Daniel Tham">
             {/* Header */}
             <section className="py-16 relative overflow-hidden">
-                <div className="absolute inset-0 overflow-hidden">
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-amber-500/5 rounded-full blur-3xl" />
-                </div>
 
                 <div className="relative max-w-6xl mx-auto px-6 text-center">
-                    <span className="badge mb-4">Contact</span>
                     <h1 className="text-4xl md:text-5xl font-bold mb-4">
-                        Let&apos;s <span className="text-gradient">Connect</span>
+                        Let&apos;s Connect
                     </h1>
-                    <p className="text-lg text-[#6b5d4c] leading-relaxed max-w-2xl mx-auto">
+                    <p className="text-lg text-[#43506b] leading-relaxed max-w-2xl mx-auto">
                         Piano lessons for your child, QuizNotes for your studio, or just a question. Send me a note and I&apos;ll get back to you within a day or so.
                     </p>
                 </div>
@@ -72,7 +68,7 @@ export default function Contact() {
                         <div className="lg:col-span-2 space-y-8">
                             <div>
                                 <h2 className="text-2xl font-bold mb-6">Get in Touch</h2>
-                                <p className="text-[#6b5d4c] leading-relaxed">
+                                <p className="text-[#43506b] leading-relaxed">
                                     I&apos;m based in the Lower Mainland and teach piano in person at Simusique Studio in Coquitlam. If you run a piano studio and want to try QuizNotes with your students, I&apos;m happy to help you get set up.
                                 </p>
                             </div>
@@ -86,7 +82,7 @@ export default function Contact() {
                                         <h3 className="font-medium mb-1">Email</h3>
                                         <a
                                             href="mailto:decodewithdaniel@gmail.com"
-                                            className="text-[#6b5d4c] hover:text-amber-500 transition-colors"
+                                            className="text-[#43506b] hover:text-amber-500 transition-colors"
                                         >
                                             decodewithdaniel@gmail.com
                                         </a>
@@ -99,21 +95,21 @@ export default function Contact() {
                                     </div>
                                     <div>
                                         <h3 className="font-medium mb-1">Location</h3>
-                                        <p className="text-[#6b5d4c]">
+                                        <p className="text-[#43506b]">
                                             Lower Mainland, BC
                                         </p>
                                     </div>
                                 </div>
                             </div>
 
-                            <div className="pt-6 border-t border-[#e7dac3]">
+                            <div className="pt-6 border-t border-[#d5ddea]">
                                 <h3 className="font-medium mb-4">Connect on Social</h3>
                                 <div className="flex gap-3">
                                     <a
                                         href="https://github.com/Dtham14"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="w-12 h-12 rounded-xl bg-[#fffdf7] border border-[#e7dac3] flex items-center justify-center text-[#6b5d4c] hover:text-amber-500 hover:border-amber-500 transition-all"
+                                        className="w-12 h-12 rounded-xl bg-[#ffffff] border border-[#d5ddea] flex items-center justify-center text-[#43506b] hover:text-amber-500 hover:border-amber-500 transition-all"
                                         aria-label="GitHub"
                                     >
                                         <FaGithub className="text-xl" />
@@ -122,7 +118,7 @@ export default function Contact() {
                                         href="https://www.linkedin.com/in/dtham14/"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="w-12 h-12 rounded-xl bg-[#fffdf7] border border-[#e7dac3] flex items-center justify-center text-[#6b5d4c] hover:text-amber-500 hover:border-amber-500 transition-all"
+                                        className="w-12 h-12 rounded-xl bg-[#ffffff] border border-[#d5ddea] flex items-center justify-center text-[#43506b] hover:text-amber-500 hover:border-amber-500 transition-all"
                                         aria-label="LinkedIn"
                                     >
                                         <FaLinkedin className="text-xl" />
@@ -140,7 +136,7 @@ export default function Contact() {
                                             <FaCheck className="text-3xl text-green-500" />
                                         </div>
                                         <h3 className="text-2xl font-bold mb-2">Message Sent!</h3>
-                                        <p className="text-[#6b5d4c] mb-6">
+                                        <p className="text-[#43506b] mb-6">
                                             Thank you for reaching out. I&apos;ll get back to you within 24 hours.
                                         </p>
                                         <button
@@ -154,7 +150,7 @@ export default function Contact() {
                                     <form onSubmit={handleSubmit} className="space-y-6">
                                         <div className="grid sm:grid-cols-2 gap-6">
                                             <div>
-                                                <label className="block text-sm text-[#6b5d4c] mb-2" htmlFor="name">
+                                                <label className="block text-sm text-[#43506b] mb-2" htmlFor="name">
                                                     Your Name
                                                 </label>
                                                 <input
@@ -170,7 +166,7 @@ export default function Contact() {
                                             </div>
 
                                             <div>
-                                                <label className="block text-sm text-[#6b5d4c] mb-2" htmlFor="email">
+                                                <label className="block text-sm text-[#43506b] mb-2" htmlFor="email">
                                                     Email Address
                                                 </label>
                                                 <input
@@ -187,7 +183,7 @@ export default function Contact() {
                                         </div>
 
                                         <div>
-                                            <label className="block text-sm text-[#6b5d4c] mb-2" htmlFor="message">
+                                            <label className="block text-sm text-[#43506b] mb-2" htmlFor="message">
                                                 Your Message
                                             </label>
                                             <textarea
@@ -237,20 +233,19 @@ export default function Contact() {
             <section className="pb-24">
                 <div className="max-w-6xl mx-auto px-6">
                     <div className="glass-card p-8 md:p-12 relative overflow-hidden">
-                        <div className="absolute inset-0 bg-gradient-to-r from-amber-500/5 to-transparent" />
 
                         <div className="relative grid md:grid-cols-3 gap-8 text-center">
                             <div>
-                                <h3 className="text-3xl font-bold text-gradient mb-2">~24h</h3>
-                                <p className="text-[#6b5d4c]">I usually reply within a day</p>
+                                <h3 className="text-3xl font-bold text-amber-500 mb-2">~24h</h3>
+                                <p className="text-[#43506b]">I usually reply within a day</p>
                             </div>
                             <div>
-                                <h3 className="text-3xl font-bold text-gradient mb-2">Free</h3>
-                                <p className="text-[#6b5d4c]">First piano lesson consultation</p>
+                                <h3 className="text-3xl font-bold text-amber-500 mb-2">Free</h3>
+                                <p className="text-[#43506b]">First piano lesson consultation</p>
                             </div>
                             <div>
-                                <h3 className="text-3xl font-bold text-gradient mb-2">In person</h3>
-                                <p className="text-[#6b5d4c]">Lessons at Simusique Studio, Coquitlam</p>
+                                <h3 className="text-3xl font-bold text-amber-500 mb-2">In person</h3>
+                                <p className="text-[#43506b]">Lessons at Simusique Studio, Coquitlam</p>
                             </div>
                         </div>
                     </div>

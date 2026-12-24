@@ -6,7 +6,11 @@ import { useState, useEffect } from "react";
 import { AiFillGithub, AiFillLinkedin } from "react-icons/ai";
 import { HiMenuAlt4, HiX } from "react-icons/hi";
 
-export default function Layout({ children, title = "Daniel Tham Portfolio" }) {
+const DEFAULT_DESCRIPTION =
+    "Daniel Tham is a teacher and developer in the Lower Mainland, BC. Classroom support, piano lessons, coding curriculum, and QuizNotes, theory homework that marks itself.";
+
+// `area` picks the accent colour: classroom, piano, coding or software.
+export default function Layout({ children, title = "Daniel Tham Portfolio", description = DEFAULT_DESCRIPTION, area }) {
     const router = useRouter();
     const [scrolled, setScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -19,6 +23,9 @@ export default function Layout({ children, title = "Daniel Tham Portfolio" }) {
         { href: "/blog", label: "Blog" },
         { href: "/contact", label: "Contact" },
     ];
+
+    // Contact has its own button in the header.
+    const menuLinks = navLinks.filter(({ href }) => href !== "/contact");
 
     useEffect(() => {
         const handleScroll = () => {
@@ -34,46 +41,49 @@ export default function Layout({ children, title = "Daniel Tham Portfolio" }) {
     };
 
     return (
-        <div className="min-h-screen flex flex-col">
+        <div className="min-h-screen flex flex-col" data-area={area}>
             <Head>
                 <title>{title}</title>
-                <meta name="description" content="Daniel Tham is an Education Assistant and piano teacher in the Lower Mainland, BC, and the creator of QuizNotes, auto-graded RCM theory homework for piano studios." />
+                <meta name="description" content={description} />
                 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-                <link rel="icon" href="/favicon.ico" />
+                <meta property="og:title" content={title} />
+                <meta property="og:description" content={description} />
+                <link rel="icon" href="/favicon.ico" sizes="32x32" />
+                <link rel="icon" href="/icon.svg" type="image/svg+xml" />
             </Head>
 
             {/* Navigation */}
             <nav
                 className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
                     scrolled
-                        ? "py-3 bg-[#fbf5ea]/80 backdrop-blur-xl border-b border-[#e7dac3]"
+                        ? "py-3 bg-[#f4f6fa]/80 backdrop-blur-xl border-b border-[#d5ddea]"
                         : "py-5 bg-transparent"
                 }`}
             >
                 <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
                     {/* Logo */}
-                    <Link href="/" className="group flex items-center gap-1">
-                        <Image src="/websitelogo.png" alt="Logo" width={64} height={64} className="object-contain transition-transform group-hover:scale-105" />
-                        <span className="font-semibold text-lg hidden sm:block">
+                    <Link href="/" className="flex items-center gap-3">
+                        <Image src="/icon.svg" alt="" width={32} height={32} unoptimized />
+                        <span className="font-display font-bold text-xl">
                             Daniel Tham
                         </span>
                     </Link>
 
                     {/* Desktop Nav */}
                     <ul className="hidden md:flex items-center gap-1">
-                        {navLinks.map((link) => (
+                        {menuLinks.map((link) => (
                             <li key={link.href}>
                                 <Link
                                     href={link.href}
                                     className={`relative px-4 py-2 text-sm font-medium transition-colors ${
                                         isActive(link.href)
-                                            ? "text-amber-500"
-                                            : "text-[#6b5d4c] hover:text-[#2b2319]"
+                                            ? "text-[#14213d]"
+                                            : "text-[#43506b] hover:text-[#14213d]"
                                     }`}
                                 >
                                     {link.label}
                                     {isActive(link.href) && (
-                                        <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-amber-500 rounded-full" />
+                                        <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-[#14213d]" />
                                     )}
                                 </Link>
                             </li>
@@ -86,15 +96,16 @@ export default function Layout({ children, title = "Daniel Tham Portfolio" }) {
                             href="/contact"
                             className="btn-primary text-sm"
                         >
-                            Let&apos;s Talk
+                            Contact
                         </Link>
                     </div>
 
                     {/* Mobile Menu Button */}
                     <button
                         onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                        className="md:hidden p-2 text-2xl text-[#6b5d4c] hover:text-[#2b2319] transition-colors"
+                        className="md:hidden p-2 text-2xl text-[#43506b] hover:text-[#14213d] transition-colors"
                         aria-label="Toggle menu"
+                        aria-expanded={mobileMenuOpen}
                     >
                         {mobileMenuOpen ? <HiX /> : <HiMenuAlt4 />}
                     </button>
@@ -102,17 +113,17 @@ export default function Layout({ children, title = "Daniel Tham Portfolio" }) {
 
                 {/* Mobile Menu */}
                 {mobileMenuOpen && (
-                    <div className="md:hidden absolute top-full left-0 right-0 bg-[#f4ead9] border-b border-[#e7dac3] py-4 animate-fade-in">
+                    <div className="md:hidden absolute top-full left-0 right-0 bg-[#e8edf6] border-b border-[#d5ddea] py-4 animate-fade-in">
                         <ul className="max-w-6xl mx-auto px-6 space-y-1">
-                            {navLinks.map((link) => (
+                            {menuLinks.map((link) => (
                                 <li key={link.href}>
                                     <Link
                                         href={link.href}
                                         onClick={() => setMobileMenuOpen(false)}
                                         className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
                                             isActive(link.href)
-                                                ? "bg-[#fffdf7] text-amber-500"
-                                                : "text-[#6b5d4c] hover:bg-[#fffdf7] hover:text-[#2b2319]"
+                                                ? "bg-[#ffffff] text-amber-500"
+                                                : "text-[#43506b] hover:bg-[#ffffff] hover:text-[#14213d]"
                                         }`}
                                     >
                                         {link.label}
@@ -125,7 +136,7 @@ export default function Layout({ children, title = "Daniel Tham Portfolio" }) {
                                     onClick={() => setMobileMenuOpen(false)}
                                     className="btn-primary w-full justify-center"
                                 >
-                                    Let&apos;s Talk
+                                    Contact
                                 </Link>
                             </li>
                         </ul>
@@ -139,18 +150,18 @@ export default function Layout({ children, title = "Daniel Tham Portfolio" }) {
             </main>
 
             {/* Footer */}
-            <footer className="border-t border-[#e7dac3] bg-[#fbf5ea]">
+            <footer className="border-t border-[#d5ddea] bg-[#f4f6fa]">
                 <div className="max-w-6xl mx-auto px-6 py-16">
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
                         {/* Brand */}
                         <div className="md:col-span-2">
-                            <Link href="/" className="flex items-center gap-1 mb-4">
-                                <Image src="/websitelogo.png" alt="Logo" width={64} height={64} className="object-contain" />
-                                <span className="font-semibold text-lg">
+                            <Link href="/" className="flex items-center gap-3 mb-4">
+                                <Image src="/icon.svg" alt="" width={32} height={32} unoptimized />
+                                <span className="font-display font-bold text-xl">
                                     Daniel Tham
                                 </span>
                             </Link>
-                            <p className="text-[#9c8b73] text-sm leading-relaxed max-w-sm mb-6">
+                            <p className="text-[#5a6781] text-sm leading-relaxed max-w-sm mb-6">
                                 Educator and developer based in the Lower Mainland, BC. I teach piano, support students in the classroom, and build learning tools like QuizNotes.
                             </p>
                             <div className="flex gap-3">
@@ -158,7 +169,7 @@ export default function Layout({ children, title = "Daniel Tham Portfolio" }) {
                                     href="https://github.com/Dtham14"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="w-10 h-10 rounded-lg bg-[#fffdf7] border border-[#e7dac3] flex items-center justify-center text-[#6b5d4c] hover:text-amber-500 hover:border-amber-500 transition-all"
+                                    className="w-10 h-10 rounded-lg bg-[#ffffff] border border-[#d5ddea] flex items-center justify-center text-[#43506b] hover:text-amber-500 hover:border-amber-500 transition-all"
                                     aria-label="GitHub"
                                 >
                                     <AiFillGithub className="text-xl" />
@@ -167,7 +178,7 @@ export default function Layout({ children, title = "Daniel Tham Portfolio" }) {
                                     href="https://www.linkedin.com/in/dtham14/"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="w-10 h-10 rounded-lg bg-[#fffdf7] border border-[#e7dac3] flex items-center justify-center text-[#6b5d4c] hover:text-amber-500 hover:border-amber-500 transition-all"
+                                    className="w-10 h-10 rounded-lg bg-[#ffffff] border border-[#d5ddea] flex items-center justify-center text-[#43506b] hover:text-amber-500 hover:border-amber-500 transition-all"
                                     aria-label="LinkedIn"
                                 >
                                     <AiFillLinkedin className="text-xl" />
@@ -176,7 +187,7 @@ export default function Layout({ children, title = "Daniel Tham Portfolio" }) {
                                     href="https://www.quiznotes.ca/"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="w-10 h-10 rounded-lg bg-[#fffdf7] border border-[#e7dac3] flex items-center justify-center hover:border-amber-500 transition-all overflow-hidden group"
+                                    className="w-10 h-10 rounded-lg bg-[#ffffff] border border-[#d5ddea] flex items-center justify-center hover:border-amber-500 transition-all overflow-hidden group"
                                     aria-label="QuizNotes"
                                 >
                                     <Image src="/quiznotes logo.jpg" alt="QuizNotes" width={24} height={24} className="rounded object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all" />
@@ -186,7 +197,7 @@ export default function Layout({ children, title = "Daniel Tham Portfolio" }) {
 
                         {/* Quick Links */}
                         <div>
-                            <h4 className="font-semibold text-sm uppercase tracking-wider text-[#6b5d4c] mb-4">
+                            <h4 className="font-semibold text-sm text-[#43506b] mb-4">
                                 Navigation
                             </h4>
                             <ul className="space-y-3">
@@ -194,7 +205,7 @@ export default function Layout({ children, title = "Daniel Tham Portfolio" }) {
                                     <li key={link.href}>
                                         <Link
                                             href={link.href}
-                                            className="text-sm text-[#9c8b73] hover:text-amber-500 transition-colors"
+                                            className="text-sm text-[#5a6781] hover:text-amber-500 transition-colors"
                                         >
                                             {link.label}
                                         </Link>
@@ -205,27 +216,27 @@ export default function Layout({ children, title = "Daniel Tham Portfolio" }) {
 
                         {/* Services */}
                         <div>
-                            <h4 className="font-semibold text-sm uppercase tracking-wider text-[#6b5d4c] mb-4">
+                            <h4 className="font-semibold text-sm text-[#43506b] mb-4">
                                 Teaching & Work
                             </h4>
                             <ul className="space-y-3">
                                 <li>
-                                    <Link href="/services/piano-lessons" className="text-sm text-[#9c8b73] hover:text-amber-500 transition-colors">
+                                    <Link href="/services/piano-lessons" className="text-sm text-[#5a6781] hover:text-amber-500 transition-colors">
                                         Piano Lessons
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link href="/experience" className="text-sm text-[#9c8b73] hover:text-amber-500 transition-colors">
+                                    <Link href="/experience" className="text-sm text-[#5a6781] hover:text-amber-500 transition-colors">
                                         Experience
                                     </Link>
                                 </li>
                                 <li>
-                                    <Link href="/projects" className="text-sm text-[#9c8b73] hover:text-amber-500 transition-colors">
+                                    <Link href="/projects" className="text-sm text-[#5a6781] hover:text-amber-500 transition-colors">
                                         Projects
                                     </Link>
                                 </li>
                                 <li>
-                                    <a href="https://www.quiznotes.ca/" target="_blank" rel="noopener noreferrer" className="text-sm text-[#9c8b73] hover:text-amber-500 transition-colors">
+                                    <a href="https://www.quiznotes.ca/" target="_blank" rel="noopener noreferrer" className="text-sm text-[#5a6781] hover:text-amber-500 transition-colors">
                                         QuizNotes
                                     </a>
                                 </li>
@@ -234,11 +245,11 @@ export default function Layout({ children, title = "Daniel Tham Portfolio" }) {
                     </div>
 
                     {/* Bottom Bar */}
-                    <div className="pt-8 border-t border-[#efe3cd] flex flex-col sm:flex-row items-center justify-between gap-4">
-                        <p className="text-xs text-[#9c8b73]">
+                    <div className="pt-8 border-t border-[#e3e9f2] flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <p className="text-xs text-[#5a6781]">
                             © {new Date().getFullYear()} Daniel Tham. All rights reserved.
                         </p>
-                        <p className="text-xs text-[#b3a48c]">
+                        <p className="text-xs text-[#5a6781]">
                             Built with Next.js & Tailwind CSS
                         </p>
                     </div>
