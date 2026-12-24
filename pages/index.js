@@ -3,8 +3,11 @@ import Link from "next/link";
 import Layout from "../components/Layout";
 import WorkTimeline from "../components/WorkTimeline";
 import { experience } from "../data/experience";
+import { services } from "../data/services";
 import { testimonials } from "../data/testimonials";
 import styles from "../styles/Home.module.css";
+
+const pianoLessons = services.find(({ slug }) => slug === "piano-lessons");
 
 const work = [
     {
@@ -15,7 +18,10 @@ const work = [
     {
         title: "Piano lessons",
         body: "I teach one-on-one lessons to kids ages 4 to 12 at Simusique Studio in Coquitlam. Beginners start with Faber Piano Adventures, then move into the RCM curriculum.",
-        links: [{ href: "/services/piano-lessons", label: "Lessons and rates" }],
+        links: [
+            { href: "/services/piano-lessons", label: "Lessons and rates" },
+            { href: pianoLessons.bookingUrl, label: "Book a lesson", external: true },
+        ],
     },
     {
         title: "Coding curriculum",
