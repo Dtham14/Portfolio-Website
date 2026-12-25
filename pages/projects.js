@@ -4,7 +4,6 @@ import CaseStudy from "../components/CaseStudy";
 import { caseStudies } from "../data/caseStudies";
 import Image from "next/image";
 import {
-    FaGithub,
     FaExternalLinkAlt,
     FaCheck,
 } from "react-icons/fa";
@@ -15,7 +14,6 @@ const featured = {
     image: "/quiznotes logo.jpg",
     tags: ["Next.js", "React", "Supabase"],
     demoLink: "https://www.quiznotes.ca/",
-    repoLink: "https://github.com/Dtham14/QuizNotes",
     problem:
         "There is never enough lesson time for theory. Worksheets go home, come back half finished, and marking them eats the minutes that should go to playing. Teachers rarely know where a student is stuck until exam results come back.",
     built:
@@ -79,15 +77,6 @@ export default function Projects() {
                                     >
                                         Try QuizNotes
                                         <FaExternalLinkAlt className="text-xs" />
-                                    </a>
-                                    <a
-                                        href={featured.repoLink}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="btn-secondary justify-center"
-                                    >
-                                        <FaGithub />
-                                        Source
                                     </a>
                                 </div>
                             </div>
