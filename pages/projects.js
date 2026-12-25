@@ -36,7 +36,7 @@ export default function Projects() {
         <Layout title="Projects - Daniel Tham">
             <PageHeader
                 title="Things I've built"
-                intro="Teaching shows me where students get stuck. Building lets me do something about it. Here's the software side of that, starting with the one I use in my own studio."
+                intro="I build software around the things I spend my time on: teaching, music and games. Here you'll find theory homework that marks itself, a match tracker for League of Legends draft leagues, and a game that turns classical pieces into levels."
             />
 
             {/* Featured Case Study */}
