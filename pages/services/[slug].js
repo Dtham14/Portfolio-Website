@@ -17,7 +17,7 @@ export default function ServiceDetail({ slug }) {
 
     return (
         <Layout title={`${service.title} - Daniel Tham`} description={service.shortDescription}>
-            <PageHeader title={service.title}>
+            <PageHeader title={service.title} art={service.art}>
                 <p className="text-xl md:text-2xl mt-6">
                     {service.format}
                     <br />

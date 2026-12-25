@@ -20,6 +20,12 @@ export const services = [
             "Students working toward RCM piano exams",
             "Parents looking for a patient, structured in-person teacher"
         ],
+        art: {
+            src: "/piano-outline.svg",
+            alt: "Line drawing of Daniel playing a grand piano",
+            width: 1152,
+            height: 883,
+        },
         icon: FaMusic,
         rate: "Rates depend on the student's level",
         bookingUrl: "https://www.simusique.ca/sign-up-for-a-class",
