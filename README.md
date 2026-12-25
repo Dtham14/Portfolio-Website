@@ -4,7 +4,7 @@ Personal site for Daniel Tham: Education Assistant, piano teacher, and developer
 
 ## Features
 
-- **Modern Dark Theme** - Refined dark design with amber accents
+- **One-colour theme** - Navy type on white and the pale blue from the portrait
 - **Responsive Design** - Fully mobile-friendly
 - **Projects** - QuizNotes case study plus other software work
 - **Piano Lessons** - RCM and Faber Piano Adventures, in person in Coquitlam

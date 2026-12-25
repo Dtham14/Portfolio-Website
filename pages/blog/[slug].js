@@ -1,4 +1,3 @@
-import { useRouter } from "next/router";
 import Link from "next/link";
 import Layout from "../../components/Layout";
 import { blogPosts } from "../../data/blogposts";
@@ -10,30 +9,20 @@ function formatDate(dateString) {
     return new Date(dateString).toLocaleDateString('en-US', options);
 }
 
-export default function BlogPost() {
-    const router = useRouter();
-    const { slug } = router.query;
+export function getStaticPaths() {
+    return { paths: blogPosts.map(({ slug }) => ({ params: { slug } })), fallback: false };
+}
+
+export function getStaticProps({ params }) {
+    return { props: { slug: params.slug } };
+}
+
+export default function BlogPost({ slug }) {
 
     const postIndex = blogPosts.findIndex((p) => p.slug === slug);
     const post = blogPosts[postIndex];
     const prevPost = postIndex > 0 ? blogPosts[postIndex - 1] : null;
     const nextPost = postIndex < blogPosts.length - 1 ? blogPosts[postIndex + 1] : null;
-
-    if (!post) {
-        return (
-            <Layout title="Post Not Found">
-                <div className="max-w-4xl mx-auto px-6 py-24 text-center">
-                    <h1 className="text-4xl font-bold text-red-500 mb-4">Post Not Found</h1>
-                    <p className="text-[#6b5d4c] mb-8">
-                        Sorry, we couldn&apos;t find the blog post you&apos;re looking for.
-                    </p>
-                    <Link href="/blog" className="btn-primary">
-                        View All Posts
-                    </Link>
-                </div>
-            </Layout>
-        );
-    }
 
     // Parse content into paragraphs and handle bold text
     const renderContent = (content) => {
@@ -42,7 +31,7 @@ export default function BlogPost() {
             const headingMatch = paragraph.match(/^\*\*(.+)\*\*$/);
             if (headingMatch) {
                 return (
-                    <h2 key={index} className="text-2xl font-bold text-[#2b2319] mt-10 mb-4">
+                    <h2 key={index} className="text-2xl font-bold text-[#14213d] mt-10 mb-4">
                         {headingMatch[1]}
                     </h2>
                 );
@@ -51,10 +40,10 @@ export default function BlogPost() {
             // Handle inline bold text
             const parts = paragraph.split(/\*\*(.*?)\*\*/g);
             return (
-                <p key={index} className="text-[#6b5d4c] leading-relaxed mb-6">
+                <p key={index} className="text-[#43506b] leading-relaxed mb-6">
                     {parts.map((part, i) =>
                         i % 2 === 1 ? (
-                            <strong key={i} className="text-[#2b2319] font-medium">
+                            <strong key={i} className="text-[#14213d] font-medium">
                                 {part}
                             </strong>
                         ) : (
@@ -67,24 +56,20 @@ export default function BlogPost() {
     };
 
     return (
-        <Layout title={`${post.title} - Daniel Tham`}>
+        <Layout title={`${post.title} - Daniel Tham`} description={post.excerpt}>
             {/* Header */}
-            <section className="py-12 relative overflow-hidden">
-                <div className="absolute inset-0 overflow-hidden">
-                    <div className="absolute top-0 left-1/3 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl" />
-                </div>
-
-                <div className="relative max-w-4xl mx-auto px-6">
+            <section className="bg-[#b4c2e7] -mt-24 pt-36 pb-12 mb-12">
+                <div className="max-w-4xl mx-auto px-6">
                     <Link
                         href="/blog"
-                        className="inline-flex items-center gap-2 text-sm text-[#9c8b73] hover:text-amber-500 transition-colors mb-8"
+                        className="inline-flex items-center gap-2 text-sm text-[#14213d] hover:underline transition-colors mb-8"
                     >
                         <FaArrowLeft className="text-xs" />
                         Back to Blog
                     </Link>
 
                     {/* Meta info */}
-                    <div className="flex flex-wrap items-center gap-4 text-sm text-[#9c8b73] mb-4">
+                    <div className="flex flex-wrap items-center gap-4 text-sm text-[#14213d] mb-4">
                         <div className="flex items-center gap-2">
                             <FaCalendar className="text-xs" />
                             {formatDate(post.date)}
@@ -101,7 +86,7 @@ export default function BlogPost() {
                         {post.title}
                     </h1>
 
-                    <p className="text-xl text-[#6b5d4c] leading-relaxed mb-8">{post.excerpt}</p>
+                    <p className="text-xl text-[#14213d] leading-relaxed mb-8">{post.excerpt}</p>
 
                     {/* Author Card */}
                     <div className="flex items-center gap-4 p-4 glass-card rounded-xl">
@@ -115,7 +100,7 @@ export default function BlogPost() {
                         </div>
                         <div>
                             <p className="font-semibold">{post.author.name}</p>
-                            <p className="text-sm text-[#9c8b73]">{post.author.role}</p>
+                            <p className="text-sm text-[#14213d]">{post.author.role}</p>
                         </div>
                     </div>
                 </div>
@@ -125,7 +110,7 @@ export default function BlogPost() {
             {post.image && (
                 <section className="pb-12">
                     <div className="max-w-5xl mx-auto px-6">
-                        <div className="relative aspect-video rounded-2xl overflow-hidden glass-card">
+                        <div className="relative aspect-video rounded-lg overflow-hidden glass-card">
                             <Image
                                 src={post.image}
                                 alt={post.title}
@@ -149,7 +134,7 @@ export default function BlogPost() {
             {/* Share & Author Bio */}
             <section className="pb-16">
                 <div className="max-w-3xl mx-auto px-6">
-                    <div className="glass-card p-8 rounded-2xl">
+                    <div className="glass-card p-8 rounded-lg">
                         <div className="flex flex-col md:flex-row gap-6 items-start">
                             <div className="w-20 h-20 rounded-full overflow-hidden ring-2 ring-amber-500/30 flex-shrink-0 relative">
                                 <Image
@@ -162,7 +147,7 @@ export default function BlogPost() {
                             <div className="flex-1">
                                 <p className="text-sm text-amber-500 font-medium mb-1">Written by</p>
                                 <h3 className="text-xl font-bold mb-2">{post.author.name}</h3>
-                                <p className="text-[#6b5d4c] text-sm leading-relaxed mb-4">
+                                <p className="text-[#43506b] text-sm leading-relaxed mb-4">
                                     {post.author.role}. Passionate about supporting students in the classroom and helping young musicians grow through piano.
                                 </p>
                                 <div className="flex gap-3">
@@ -170,7 +155,7 @@ export default function BlogPost() {
                                         href="https://github.com/Dtham14"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="w-9 h-9 rounded-lg bg-[#e7dac3] flex items-center justify-center text-[#6b5d4c] hover:text-amber-500 hover:bg-[#dccba9] transition-all"
+                                        className="w-9 h-9 rounded-lg bg-[#d5ddea] flex items-center justify-center text-[#43506b] hover:text-amber-500 hover:bg-[#c3cee0] transition-all"
                                     >
                                         <FaGithub />
                                     </a>
@@ -178,7 +163,7 @@ export default function BlogPost() {
                                         href="https://www.linkedin.com/in/dtham14/"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="w-9 h-9 rounded-lg bg-[#e7dac3] flex items-center justify-center text-[#6b5d4c] hover:text-amber-500 hover:bg-[#dccba9] transition-all"
+                                        className="w-9 h-9 rounded-lg bg-[#d5ddea] flex items-center justify-center text-[#43506b] hover:text-amber-500 hover:bg-[#c3cee0] transition-all"
                                     >
                                         <FaLinkedin />
                                     </a>
@@ -186,7 +171,7 @@ export default function BlogPost() {
                                         href="https://www.quiznotes.ca/"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="w-9 h-9 rounded-lg bg-[#e7dac3] flex items-center justify-center text-[#6b5d4c] hover:text-amber-500 hover:bg-[#dccba9] transition-all"
+                                        className="w-9 h-9 rounded-lg bg-[#d5ddea] flex items-center justify-center text-[#43506b] hover:text-amber-500 hover:bg-[#c3cee0] transition-all"
                                     >
                                         <FaGlobe />
                                     </a>
@@ -200,14 +185,14 @@ export default function BlogPost() {
             {/* Navigation */}
             <section className="pb-24">
                 <div className="max-w-4xl mx-auto px-6">
-                    <div className="border-t border-[#e7dac3] pt-8">
+                    <div className="border-t border-[#d5ddea] pt-8">
                         <div className="grid sm:grid-cols-2 gap-4">
                             {prevPost ? (
                                 <Link
                                     href={`/blog/${prevPost.slug}`}
                                     className="glass-card glass-card-hover p-6 group"
                                 >
-                                    <div className="flex items-center gap-2 text-sm text-[#9c8b73] mb-2">
+                                    <div className="flex items-center gap-2 text-sm text-[#5a6781] mb-2">
                                         <FaArrowLeft className="text-xs" />
                                         Previous
                                     </div>
@@ -224,7 +209,7 @@ export default function BlogPost() {
                                     href={`/blog/${nextPost.slug}`}
                                     className="glass-card glass-card-hover p-6 group text-right"
                                 >
-                                    <div className="flex items-center justify-end gap-2 text-sm text-[#9c8b73] mb-2">
+                                    <div className="flex items-center justify-end gap-2 text-sm text-[#5a6781] mb-2">
                                         Next
                                         <FaArrowRight className="text-xs" />
                                     </div>

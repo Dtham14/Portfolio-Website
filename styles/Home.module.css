@@ -1,0 +1,172 @@
+/* Hero: the portrait is cut out and stands on its own backdrop colour. */
+.hero {
+  margin-top: -6rem;
+  overflow: hidden;
+  background: var(--sky);
+}
+
+.heroInner {
+  position: relative;
+  max-width: 72rem;
+  min-height: min(48rem, 100svh);
+  margin: 0 auto;
+  padding: 9rem 1.5rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.5rem;
+}
+
+.hero h1 {
+  max-width: 6.4em;
+  margin: 0;
+  font-size: min(10.4vw, 9.25rem);
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+}
+
+.hero img {
+  position: absolute;
+  right: -3rem;
+  bottom: 0;
+  width: min(46%, 33rem);
+  height: auto;
+}
+
+.intro {
+  position: relative;
+  max-width: 27rem;
+}
+
+.intro p {
+  margin: 0 0 1.75rem;
+  font-size: 1.3125rem;
+  line-height: 1.5;
+}
+
+/* Four kinds of work, set as a staggered pair of columns */
+.work {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 8rem 1.5rem 9rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5rem 7rem;
+}
+
+.work article:nth-child(even) {
+  position: relative;
+  top: 5rem;
+}
+
+.work h2 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.25rem, 3.7vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.work p {
+  margin: 0 0 1.25rem;
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+}
+
+.work a {
+  margin-right: 1.75rem;
+}
+
+.why {
+  background: var(--bg-secondary);
+}
+
+.why > div {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 7rem 1.5rem;
+}
+
+.why h2 {
+  margin: 0 0 1.75rem;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.why h2 span {
+  display: block;
+}
+
+.why p {
+  max-width: 38rem;
+  margin: 0 0 4.5rem;
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+}
+
+.quotes {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 8rem 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4.5rem 7rem;
+}
+
+.quotes figure,
+.quotes blockquote {
+  margin: 0;
+}
+
+.quotes blockquote {
+  font-size: 1.125rem;
+}
+
+.quotes figcaption {
+  margin-top: 1rem;
+  color: var(--text-muted);
+}
+
+.quotes figure:first-child {
+  grid-column: 1 / -1;
+}
+
+.quotes figure:first-child blockquote {
+  max-width: 24em;
+  font-family: var(--font-display), serif;
+  font-size: clamp(1.625rem, 3.2vw, 2.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+@media (max-width: 767px) {
+  .heroInner {
+    min-height: 0;
+    padding: 7rem 1.5rem 0;
+    gap: 1.5rem;
+  }
+
+  .hero h1 { font-size: 16.4vw; }
+  .intro { order: 2; }
+  .intro p { font-size: 1.1875rem; margin-bottom: 1.25rem; }
+
+  .hero img {
+    position: static;
+    order: 3;
+    width: 100%;
+    max-width: 24rem;
+    margin: 0 auto;
+  }
+
+  .work,
+  .quotes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+
+  .work article:nth-child(even) { top: 0; }
+  .why > div { padding-top: 5rem; padding-bottom: 5rem; }
+  .why p { margin-bottom: 3rem; }
+}

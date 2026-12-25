@@ -3,6 +3,7 @@ export const experience = [
         role: "Education Assistant",
         org: "CISVA Elementary School",
         period: "Sept 2026 – Present",
+        start: "2026-09",
         current: true,
         bullets: [
             "Support students with Individualized Education Plans (IEPs)",
@@ -14,6 +15,7 @@ export const experience = [
         role: "Piano Teacher",
         org: "Simusique Studio, Coquitlam, BC",
         period: "Oct 2025 – Present",
+        start: "2025-10",
         current: true,
         bullets: [
             "1-on-1, in-person piano lessons",
@@ -26,6 +28,8 @@ export const experience = [
         role: "Curriculum Manager",
         org: "Cloverdale Robotics Learning",
         period: "Oct 2024 – June 2026",
+        start: "2024-10",
+        end: "2026-06",
         current: false,
         bullets: [
             "Authored and delivered Python, Scratch, and Micro:bit curricula to 25+ partner schools",
@@ -36,8 +40,11 @@ export const experience = [
     },
     {
         role: "ADST / Coding / Robotics / 3D Modeling Instructor",
+        shortRole: "Coding and robotics instructor",
         org: "Lower Mainland Elementary Schools",
         period: "Sept 2024 – June 2026",
+        start: "2024-09",
+        end: "2026-06",
         current: false,
         bullets: [
             "Taught ADST, coding, robotics, and 3D modeling at elementary schools across the Lower Mainland",
