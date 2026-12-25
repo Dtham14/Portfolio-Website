@@ -1,6 +1,53 @@
 // Projects shown on the Projects page with screenshots. `link` is optional.
-// Every player, team and match in the Match Tracker screenshots is made up.
+// Every student, player, team and match in the screenshots is made up.
 export const caseStudies = [
+    {
+        slug: "quiznotes",
+        title: "QuizNotes",
+        summary:
+            "Music theory homework that marks itself, for piano teachers with students in RCM Levels 5 to 8.",
+        status: "Live, free for students",
+        link: { href: "https://www.quiznotes.ca/", label: "Try QuizNotes" },
+        builtWith: "Next.js, React and Supabase",
+        cover: {
+            src: "/projects/quiznotes-roster.webp",
+            width: 2000,
+            height: 1370,
+            alt: "A table of eight students with their score in each of six theory categories, low scores in orange, and the category each student should focus on.",
+            caption: "The whole studio on one screen. Scores below the 60% pass mark stand out, and each student gets a category to focus on.",
+        },
+        sections: [
+            {
+                heading: "The problem",
+                body: "There is never enough lesson time for theory. Worksheets go home, come back half finished, and marking them eats the minutes that should go to playing. Teachers rarely know where a student is stuck until exam results come back.",
+            },
+            {
+                heading: "What it does",
+                body: "Teachers assign quizzes that follow the RCM Theory Syllabus (2016 Edition), with one class code and due date for the whole studio. Every attempt gets fresh questions and is marked instantly. There's also a timed 45-minute mock exam.",
+            },
+            {
+                heading: "Who it's for",
+                body: "Private piano teachers with RCM students. Students practise free, forever. Studios pay one flat plan after a 14-day trial, no card needed.",
+            },
+        ],
+        shots: [
+            {
+                src: "/projects/quiznotes-quiz.webp",
+                width: 1600,
+                height: 1120,
+                alt: "A quiz question showing a chord on a treble staff, with four possible answers.",
+                caption: "A chord question. Quizzes cover notation, rhythm, scales, intervals, chords and terms.",
+            },
+            {
+                src: "/projects/quiznotes-report.webp",
+                width: 1600,
+                height: 1120,
+                alt: "The top of a monthly report for a student, with overall accuracy, practice days and a bar for each theory topic.",
+                caption: "Part of the one-page report that goes home each month in the studio's name.",
+            },
+        ],
+        note: "Students and scores in these screenshots are made up. QuizNotes is an independent study tool and is not affiliated with or endorsed by The Royal Conservatory of Music.",
+    },
     {
         slug: "league-of-legends-match-tracker",
         title: "League of Legends Match Tracker",
