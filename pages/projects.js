@@ -1,5 +1,7 @@
 import Layout from "../components/Layout";
 import PageHeader from "../components/PageHeader";
+import CaseStudy from "../components/CaseStudy";
+import { caseStudies } from "../data/caseStudies";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -143,6 +145,13 @@ export default function Projects() {
                             </div>
                         </div>
                     </div>
+                </div>
+            </section>
+
+            {/* Projects shown with screenshots */}
+            <section className="pt-8 md:pt-16 pb-24 md:pb-32">
+                <div className="max-w-6xl mx-auto px-6 space-y-28 md:space-y-40">
+                    {caseStudies.map((study) => <CaseStudy key={study.slug} {...study} />)}
                 </div>
             </section>
 
