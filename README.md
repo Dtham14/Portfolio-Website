@@ -6,7 +6,7 @@ Personal site for Daniel Tham: Education Assistant, piano teacher, and developer
 
 - **One-colour theme** - Navy type on white and the pale blue from the portrait
 - **Responsive Design** - Fully mobile-friendly
-- **Projects** - QuizNotes case study plus other software work
+- **Projects** - QuizNotes, League of Legends Match Tracker and Maestro Run
 - **Piano Lessons** - RCM and Faber Piano Adventures, in person in Coquitlam
 - **Blog** - Articles on AI, education, and technology
 - **Contact Form** - EmailJS integration for direct messaging
@@ -39,6 +39,7 @@ npm run dev
 │   └── Layout.js     # Main layout with nav and footer
 ├── data/             # Data files
 │   ├── blogposts.js  # Blog content
+│   ├── caseStudies.js # Projects shown with screenshots
 │   └── services.js   # Services data
 ├── pages/            # Next.js pages
 │   ├── index.js      # Home page
