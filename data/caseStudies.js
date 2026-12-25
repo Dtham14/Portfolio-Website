@@ -1,4 +1,4 @@
-// Projects without a public link, shown on the Projects page with screenshots.
+// Projects shown on the Projects page with screenshots. `link` is optional.
 // Every player, team and match in the Match Tracker screenshots is made up.
 export const caseStudies = [
     {
@@ -52,7 +52,8 @@ export const caseStudies = [
         title: "Maestro Run",
         summary:
             "A running game set to classical piano music. You guide a maestro down a giant piano, and the gold notes along the way are the melody of the piece.",
-        status: "Playable, not released yet",
+        status: "Free to play in your browser",
+        link: { href: "https://maestro-run.vercel.app/", label: "Play Maestro Run" },
         builtWith: "TypeScript, Canvas and Web Audio, with no game engine",
         cover: {
             src: "/projects/maestro-run-day.webp",

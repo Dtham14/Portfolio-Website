@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { FaExternalLinkAlt } from "react-icons/fa";
 
 // Opens the full-size screenshot, since small text in it can't be read on a phone.
 function Shot({ src, width, height, alt, caption, sizes }) {
@@ -12,7 +13,7 @@ function Shot({ src, width, height, alt, caption, sizes }) {
     );
 }
 
-export default function CaseStudy({ slug, title, summary, status, builtWith, cover, sections, shots, note }) {
+export default function CaseStudy({ slug, title, summary, status, link, builtWith, cover, sections, shots, note }) {
     return (
         <article id={slug} className="scroll-mt-28">
             <div className="grid md:grid-cols-2 gap-x-16 gap-y-6 mb-10 md:mb-12">
@@ -25,6 +26,12 @@ export default function CaseStudy({ slug, title, summary, status, builtWith, cov
                         <dt className="text-[#5a6781]">Built with</dt>
                         <dd>{builtWith}</dd>
                     </dl>
+                    {link && (
+                        <a href={link.href} target="_blank" rel="noopener noreferrer" className="btn-primary mt-8">
+                            {link.label}
+                            <FaExternalLinkAlt className="text-xs" />
+                        </a>
+                    )}
                 </div>
             </div>
 
