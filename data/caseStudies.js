@@ -140,4 +140,50 @@ export const caseStudies = [
             },
         ],
     },
+    {
+        slug: "epic-seven-rta-tracker",
+        title: "Epic Seven RTA Tracker",
+        summary:
+            "A draft coach for Real-Time Arena, the ranked mode in Epic Seven where two players take turns picking and banning heroes before they battle.",
+        status: "In private use, by invite only",
+        builtWith: "JavaScript, Node, SQLite and Vercel, with no front-end framework",
+        cover: {
+            src: "/projects/epic-seven-draft.webp",
+            width: 2000,
+            height: 1445,
+            alt: "A draft in progress, with three heroes picked on the left, four on the right, and five suggested heroes in the middle, each with a score and the reasons for it.",
+            caption: "The draft helper at pick 8. Each suggestion shows what it adds with your team, against theirs, and from your own record.",
+        },
+        sections: [
+            {
+                heading: "The problem",
+                body: "Many matches are shaped in the draft, before anyone attacks. The game's official record keeps only your latest 100 matches, and it doesn't tell you which heroes keep beating you or what to pick next.",
+            },
+            {
+                heading: "What it does",
+                body: "It saves every ranked match before it drops off the official record, then turns the history into win rates by hero, matchup and pick order. A weekly report says what to work on next.",
+            },
+            {
+                heading: "How it helps",
+                body: "A win-chance model trained on more than 100,000 ranked games suggests picks and bans as a draft unfolds. Players can also practise against a simulated opponent, or look up how a real one drafts.",
+            },
+        ],
+        shots: [
+            {
+                src: "/projects/epic-seven-plan.webp",
+                width: 1600,
+                height: 1120,
+                alt: "A season overview with win rate and points, above a game plan listing heroes to preban, open with, take or ban, and leave out.",
+                caption: "The game plan: what to preban, open with and leave out, based on your own results.",
+            },
+            {
+                src: "/projects/epic-seven-matches.webp",
+                width: 1600,
+                height: 1120,
+                alt: "A list of matches marked Victory or Defeat, each showing both teams' heroes, bans, prebans and points gained or lost.",
+                caption: "Match history, laid out like the battle record in the game.",
+            },
+        ],
+        note: "The player, opponents' names and match histories in these screenshots are made up. Epic Seven RTA Tracker is an unofficial fan project and is not affiliated with or endorsed by Smilegate. Epic Seven and its artwork belong to Smilegate.",
+    },
 ];
