@@ -6,7 +6,7 @@ Personal site for Daniel Tham: Education Assistant, piano teacher, and developer
 
 - **One-colour theme** - Navy type on white and the pale blue from the portrait
 - **Responsive Design** - Fully mobile-friendly
-- **Projects** - QuizNotes, League of Legends Match Tracker and Maestro Run
+- **Projects** - QuizNotes, League of Legends Match Tracker, Maestro Run and Epic Seven RTA Tracker
 - **Piano Lessons** - RCM and Faber Piano Adventures, in person in Coquitlam
 - **Blog** - Articles on AI, education, and technology
 - **Contact Form** - EmailJS integration for direct messaging
