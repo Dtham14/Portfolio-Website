@@ -39,11 +39,11 @@ npm run dev
 │   └── Layout.js     # Main layout with nav and footer
 ├── data/             # Data files
 │   ├── blogposts.js  # Blog content
-│   ├── caseStudies.js # Projects shown with screenshots
+│   ├── caseStudies.js # Projects, their groups and screenshots
 │   └── services.js   # Services data
 ├── pages/            # Next.js pages
 │   ├── index.js      # Home page
-│   ├── projects.js   # Projects showcase
+│   ├── projects/     # Projects overview and a page for each project
 │   ├── contact.js    # Contact form
 │   ├── blog/         # Blog pages
 │   └── services/     # Piano lessons page

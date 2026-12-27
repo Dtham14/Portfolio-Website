@@ -1,8 +1,16 @@
-// Projects shown on the Projects page with screenshots. `link` is optional.
+// Headings on the Projects page, in order. Each project's `group` is one of these ids.
+export const projectGroups = [
+    { id: "teaching", heading: "For music teachers" },
+    { id: "games", heading: "Games to play" },
+    { id: "trackers", heading: "Tools for competitive players" },
+];
+
+// Each project has a card on the Projects page and its own page at /projects/<slug>. `link` is optional.
 // Every student, player, team and match in the screenshots is made up.
 export const caseStudies = [
     {
         slug: "quiznotes",
+        group: "teaching",
         title: "QuizNotes",
         summary:
             "Music theory homework that marks itself, for piano teachers with students in RCM Levels 5 to 8.",
@@ -50,6 +58,7 @@ export const caseStudies = [
     },
     {
         slug: "league-of-legends-match-tracker",
+        group: "trackers",
         title: "League of Legends Match Tracker",
         summary:
             "A scouting and stats website for League of Legends draft leagues, where captains draft players onto teams and play a season against each other.",
@@ -96,6 +105,7 @@ export const caseStudies = [
     },
     {
         slug: "maestro-run",
+        group: "games",
         title: "Maestro Run",
         summary:
             "A running game set to classical piano music. You guide a maestro down a giant piano, and the gold notes along the way are the melody of the piece.",
@@ -142,6 +152,7 @@ export const caseStudies = [
     },
     {
         slug: "epic-seven-rta-tracker",
+        group: "trackers",
         title: "Epic Seven RTA Tracker",
         summary:
             "A draft coach for Real-Time Arena, the ranked mode in Epic Seven where two players take turns picking and banning heroes before they battle.",
