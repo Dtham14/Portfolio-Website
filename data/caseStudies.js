@@ -186,4 +186,50 @@ export const caseStudies = [
         ],
         note: "The player, opponents' names and match histories in these screenshots are made up. Epic Seven RTA Tracker is an unofficial fan project and is not affiliated with or endorsed by Smilegate. Epic Seven and its artwork belong to Smilegate.",
     },
+    {
+        slug: "hoshihai-mahjong",
+        group: "games",
+        title: "Hoshihai Mahjong",
+        summary:
+            "Mahjong in the browser, with Japanese, Cantonese and Taiwanese rules. New players can learn each style from scratch, then play against the computer or with friends.",
+        status: "Playable, not released yet",
+        builtWith: "TypeScript, Three.js, Node and Supabase, with no front-end framework",
+        cover: {
+            src: "/projects/hoshihai-table.webp",
+            width: 2000,
+            height: 1250,
+            alt: "A 3D mahjong table seen from one player's seat, with their hand along the bottom, three opponents around the table, and a button to declare riichi.",
+            caption: "A Japanese-style hand. The dots mark discards that leave you one tile from winning, and the yellow button declares riichi.",
+        },
+        sections: [
+            {
+                heading: "The idea",
+                body: "Mahjong is really a family of games. The tiles look alike, but the size of a hand, the scoring and even the words you call out change from one style to the next. Hoshihai puts three of them at one table.",
+            },
+            {
+                heading: "How you learn",
+                body: "Each style has five short lessons, from reading the tiles to scoring a hand, then a real hand to play. After that come daily hands, endless practice puzzles and a 60-second challenge.",
+            },
+            {
+                heading: "How it plays",
+                body: "Play three computer opponents at easy, normal or hard. They see only what a player in their seat would see. Or share a four-letter table code with friends, and the computer fills any empty seats.",
+            },
+        ],
+        shots: [
+            {
+                src: "/projects/hoshihai-lesson.webp",
+                width: 1600,
+                height: 1000,
+                alt: "A lesson where a character named Mei-Lin explains the Dots suit, with the nine Dots tiles laid out in order below.",
+                caption: "The first lesson introduces the tiles, with the words players use for them.",
+            },
+            {
+                src: "/projects/hoshihai-characters.webp",
+                width: 1600,
+                height: 1000,
+                alt: "A screen for choosing one of eight illustrated characters, with tabs for colours, accessories, table and tiles, and effects.",
+                caption: "Eight characters to play as, with outfits, tables and tile backs to change.",
+            },
+        ],
+    },
 ];
