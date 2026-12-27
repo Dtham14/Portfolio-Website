@@ -32,7 +32,7 @@ const work = [
         title: "QuizNotes",
         body: "There is never enough lesson time for theory, so I built homework that marks itself. QuizNotes covers RCM Levels 5 to 8 and shows piano teachers where each student is stuck before the next lesson.",
         links: [
-            { href: "/projects", label: "How it works" },
+            { href: "/projects/quiznotes", label: "How it works" },
             { href: "https://www.quiznotes.ca/", label: "Visit QuizNotes", external: true },
         ],
     },
