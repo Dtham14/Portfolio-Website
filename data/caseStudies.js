@@ -192,7 +192,8 @@ export const caseStudies = [
         title: "Hoshihai Mahjong",
         summary:
             "Mahjong in the browser, with Japanese, Cantonese and Taiwanese rules. New players can learn each style from scratch, then play against the computer or with friends.",
-        status: "Playable, not released yet",
+        status: "Free to play in your browser",
+        link: { href: "https://dtham14-hoshihai-mahjong.hf.space/", label: "Play Hoshihai" },
         builtWith: "TypeScript, Three.js, Node and Supabase, with no front-end framework",
         cover: {
             src: "/projects/hoshihai-table.webp",
