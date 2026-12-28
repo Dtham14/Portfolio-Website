@@ -233,8 +233,8 @@ export default function Contact() {
                                 <p className="text-[#43506b]">I usually reply within a day</p>
                             </div>
                             <div>
-                                <h3 className="text-3xl font-bold text-amber-500 mb-2">Free</h3>
-                                <p className="text-[#43506b]">First piano lesson consultation</p>
+                                <h3 className="text-3xl font-bold text-amber-500 mb-2">Ages 4 to 12</h3>
+                                <p className="text-[#43506b]">One-on-one piano lessons</p>
                             </div>
                             <div>
                                 <h3 className="text-3xl font-bold text-amber-500 mb-2">In person</h3>
